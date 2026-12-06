@@ -1,0 +1,13 @@
+---
+import { business, type Locale } from '../data/site';
+import { copy } from '../data/copy';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const k = copy[locale];
+const years = new Date().getFullYear() - business.established;
+---
+<section class="numbers" aria-label={k.numbers.tag}>
+  <div><strong><span data-count={years}>{years}</span>+</strong><span>{k.numbers.years}</span></div>
+  <div><strong><span data-count="26">26</span></strong><span>{k.numbers.bags}</span></div>
+  <div><strong>ISO</strong><span>9001:2008 · {k.numbers.iso}</span></div>
+  <div><strong>{business.postalCode}</strong><span>{k.numbers.pin}</span></div>
+</section>

@@ -18,7 +18,7 @@ const { locale } = Astro.props; const c = ui[locale];
     <div class="cook-timer" data-timer>
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle class="timer-progress" cx="60" cy="60" r="52" pathLength="100" /></svg>
       <div class="timer-read"><strong data-timer-time>15:00</strong><span data-timer-phase>{c.cook}</span></div>
-      <button type="button" class="button" data-timer-toggle data-start={locale === 'ta' ? 'டைமரைத் தொடங்கு' : 'Start cooking timer'} data-pause={locale === 'ta' ? 'நிறுத்து' : 'Pause'} data-done={locale === 'ta' ? 'சாதம் தயார்! முள்கரண்டியால் உதிர்க்கவும்.' : 'Rice is ready! Fluff with a fork.'}>{locale === 'ta' ? 'டைமரைத் தொடங்கு' : 'Start cooking timer'}<span aria-hidden="true">▶</span></button>
+      <button type="button" class="btn btn-maroon" data-timer-toggle data-start={locale === 'ta' ? 'டைமரைத் தொடங்கு' : 'Start cooking timer'} data-pause={locale === 'ta' ? 'நிறுத்து' : 'Pause'} data-done={locale === 'ta' ? 'சாதம் தயார்! முள்கரண்டியால் உதிர்க்கவும்.' : 'Rice is ready! Fluff with a fork.'}>{locale === 'ta' ? 'டைமரைத் தொடங்கு' : 'Start cooking timer'}<span aria-hidden="true">▶</span></button>
       <button type="button" class="timer-reset" data-timer-reset>{locale === 'ta' ? 'மீட்டமை' : 'Reset'}</button>
       <p class="sr-only" role="status" data-timer-status></p>
     </div>

@@ -10,6 +10,6 @@
   "lang": "en-IN",
   "icons": [
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "media/products/rajabogam-26kg-mockup-480.webp", "sizes": "480x640", "type": "image/webp" }
+    { "src": "media/products/rajabogam-26kg-poster-600.webp", "sizes": "600x800", "type": "image/webp" }
   ]
 }

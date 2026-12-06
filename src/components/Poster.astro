@@ -1,0 +1,21 @@
+---
+import { withBase as assetPath, assetSrcset } from '../lib/paths';
+import { ui, type Locale } from '../data/site';
+import { copy } from '../data/copy';
+interface Props { locale: Locale; id: string; eager?: boolean; sizes?: string }
+const { locale, id, eager = false, sizes = '(max-width: 900px) 86vw, 42vw' } = Astro.props;
+const c = ui[locale]; const k = copy[locale];
+const src = '/media/products/rajabogam-26kg-poster.webp';
+---
+<figure class="poster" data-tilt>
+  <button type="button" class="poster-frame" data-open-dialog={id} aria-label={k.hero.zoom}>
+    <img src={assetPath(src)} srcset={assetSrcset(`/media/products/rajabogam-26kg-poster-600.webp 600w, ${src} 896w`)} sizes={sizes} alt={k.hero.posterAlt} width="896" height="1200" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+    <span class="poster-shine" aria-hidden="true"></span>
+    <span class="poster-zoom" aria-hidden="true">⤢</span>
+  </button>
+  <dialog class="lightbox" id={id} aria-label={k.hero.zoom}>
+    <button class="dialog-close" type="button" data-close-dialog aria-label={c.close}>×</button>
+    <img src={assetPath(src)} alt={k.hero.posterAlt} width="896" height="1200" loading="lazy" />
+    <div class="lightbox-actions"><a class="btn btn-gold" href={assetPath(src)} download="valluvar-rajabogam-26kg-poster.webp">{k.poster.download}<span aria-hidden="true">↓</span></a><button class="btn btn-ghost-light" type="button" data-share data-share-title="Valluvar Brand Rajabogam — 26 kg">{c.share}<span aria-hidden="true">↗</span></button></div>
+  </dialog>
+</figure>

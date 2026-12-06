@@ -7,65 +7,86 @@ import '../styles/fonts.css';
 import displayFont from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import tamilFont from '@fontsource-variable/noto-sans-tamil/files/noto-sans-tamil-tamil-wght-normal.woff2?url';
-import '../styles/global.css';
-import '../styles/refinements.css';
-import '../styles/contact.css';
-import '../styles/upgrade.css';
-import { business, faqs, nav, pages, pathFor, products, t, ui, type Locale, type PageKey } from '../data/site';
+import '../styles/theme.css';
+import { business, faqs, pathFor, products, ui, type Locale, type PageKey } from '../data/site';
+import { copy } from '../data/copy';
 import { salesWhatsapp } from '../lib/contact';
 import Mark from '../components/Mark.astro';
-import WhatsAppLink from '../components/WhatsAppLink.astro';
 interface Props { locale: Locale; page: PageKey; title: string; description: string; noindex?: boolean }
-const { locale, page, title, description, noindex = false } = Astro.props; const c = ui[locale];
+const { locale, page, title, description, noindex = false } = Astro.props;
+const c = ui[locale]; const k = copy[locale];
 const alternate = locale === 'en' ? 'ta' : 'en';
 const canonical = Astro.site && !noindex ? new URL(pathFor(page, locale), Astro.site).href : null;
-const address = { '@type': 'PostalAddress', streetAddress: 'Palani Road, Achiyur Post', addressLocality: 'Dharapuram', addressRegion: 'Tamil Nadu', postalCode: business.postalCode, addressCountry: 'IN' };
 const absolute = (path: string) => new URL(assetPath(path), Astro.site).href;
+const millId = `${new URL(pathFor('home', 'en'), Astro.site).href}#mill`;
+const address = { '@type': 'PostalAddress', streetAddress: 'Palani Road, Achiyur Post', addressLocality: 'Dharapuram', addressRegion: 'Tamil Nadu', postalCode: business.postalCode, addressCountry: 'IN' };
 const structuredData: Record<string, unknown>[] = [
-  { '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'], '@id': `${new URL(pathFor('home', 'en'), Astro.site).href}#mill`, name: business.legalName, alternateName: [business.millName, 'Valluvar Brand Rice', 'வள்ளுவர் பிராண்டு'], url: new URL(pathFor('home', locale), Astro.site).href, logo: absolute('/favicon.svg'), image: absolute('/media/products/rajabogam-26kg-poster.webp'), brand: { '@type': 'Brand', name: 'Valluvar Brand Rice' }, founder: { '@type': 'Person', name: business.proprietor }, foundingDate: '1992', email: business.email, telephone: business.landline, contactPoint: [{ '@type': 'ContactPoint', telephone: business.landline, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['en', 'ta'] }, { '@type': 'ContactPoint', telephone: business.mobile, contactType: 'customer service' }, { '@type': 'ContactPoint', telephone: business.telephone, contactType: 'sales' }], hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: business.certification }, address, geo: { '@type': 'GeoCoordinates', latitude: business.map.latitude, longitude: business.map.longitude }, hasMap: business.map.url, priceRange: '₹₹' },
+  { '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'], '@id': millId, name: business.legalName, alternateName: [business.millName, 'Valluvar Brand Rice', 'வள்ளுவர் பிராண்டு'], url: new URL(pathFor('home', locale), Astro.site).href, logo: absolute('/favicon.svg'), image: absolute('/media/products/rajabogam-26kg-poster.webp'), brand: { '@type': 'Brand', name: 'Valluvar Brand Rice' }, founder: { '@type': 'Person', name: business.proprietor }, foundingDate: '1992', email: business.email, telephone: business.landline, contactPoint: [{ '@type': 'ContactPoint', telephone: business.landline, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['en', 'ta'] }, { '@type': 'ContactPoint', telephone: business.mobile, contactType: 'customer service' }, { '@type': 'ContactPoint', telephone: business.telephone, contactType: 'sales' }], hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: business.certification }, address, geo: { '@type': 'GeoCoordinates', latitude: business.map.latitude, longitude: business.map.longitude }, hasMap: business.map.url },
 ];
-if (page === 'rice' || page === 'home') structuredData.push(...products.map(p => ({ '@context': 'https://schema.org', '@type': 'Product', name: `Valluvar Brand ${p.name.en} ${p.packKg} kg`, alternateName: p.name.ta, image: absolute(p.image), description: p.description[locale], brand: { '@type': 'Brand', name: 'Valluvar Brand Rice' }, manufacturer: { '@id': `${new URL(pathFor('home', 'en'), Astro.site).href}#mill` }, weight: { '@type': 'QuantitativeValue', value: p.packKg, unitCode: 'KGM' } })));
-if (page === 'contact') structuredData.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q[locale], acceptedAnswer: { '@type': 'Answer', text: f.a[locale] } })) });
+if (page === 'rice' || page === 'home') structuredData.push(...products.map(p => ({ '@context': 'https://schema.org', '@type': 'Product', name: `Valluvar Brand ${p.name.en} ${p.packKg} kg`, alternateName: p.name.ta, image: absolute(p.image), description: p.description[locale], brand: { '@type': 'Brand', name: 'Valluvar Brand Rice' }, manufacturer: { '@id': millId }, weight: { '@type': 'QuantitativeValue', value: p.packKg, unitCode: 'KGM' } })));
+if (page === 'contact' || page === 'home') structuredData.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q[locale], acceptedAnswer: { '@type': 'Answer', text: f.a[locale] } })) });
 const wa = salesWhatsapp(locale);
+const menu: PageKey[] = ['mill', 'rice', 'journey', 'gallery', 'contact'];
+const label = (p: PageKey) => p === 'home' ? (locale === 'ta' ? 'முகப்பு' : 'Home') : k.nav[p as keyof typeof k.nav];
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Valluvar Rice Mill</title><meta name="description" content={description} />
-    <meta name="theme-color" content="#153e32" /><link rel="manifest" href={assetPath('/manifest.webmanifest')} /><link rel="apple-touch-icon" href={assetPath('/media/products/rajabogam-26kg-mockup-480.webp')} /><meta name="robots" content={business.reviewBuild || noindex ? 'noindex, nofollow' : 'index, follow'} />
-    <link rel="icon" type="image/svg+xml" href={assetPath("/favicon.svg")} />
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title} — Valluvar Brand Rice</title><meta name="description" content={description} />
+    <meta name="theme-color" content="#3a0a0e" /><meta name="robots" content={business.reviewBuild || noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} /><link rel="manifest" href={assetPath('/manifest.webmanifest')} /><link rel="apple-touch-icon" href={assetPath('/media/products/rajabogam-26kg-poster-600.webp')} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
-    {locale === 'ta' && <link rel="preload" href={tamilFont} as="font" type="font/woff2" crossorigin="anonymous" />}
+    <link rel="preload" href={tamilFont} as="font" type="font/woff2" crossorigin="anonymous" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="alternate" hreflang="en" href={new URL(pathFor(page, 'en'), Astro.site).href} /><link rel="alternate" hreflang="ta" href={new URL(pathFor(page, 'ta'), Astro.site).href} /><link rel="alternate" hreflang="x-default" href={new URL(pathFor(page, 'en'), Astro.site).href} />
-    <meta property="og:type" content="website" /><meta property="og:title" content={`${title} — Valluvar`} /><meta property="og:description" content={description} /><meta property="og:image" content={absolute(page === 'rice' || page === 'contact' ? '/media/products/rajabogam-26kg-poster.webp' : '/media/cinematic/aerial.webp')} /><meta property="og:site_name" content="Valluvar Brand Rice" /><meta property="og:url" content={canonical} /><meta property="og:locale" content={locale === 'ta' ? 'ta_IN' : 'en_IN'} />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Valluvar Brand Rice" /><meta property="og:title" content={`${title} — Valluvar Brand Rice`} /><meta property="og:description" content={description} /><meta property="og:image" content={absolute('/media/products/rajabogam-26kg-poster.webp')} /><meta property="og:image:width" content="896" /><meta property="og:image:height" content="1200" /><meta property="og:url" content={canonical} /><meta property="og:locale" content={locale === 'ta' ? 'ta_IN' : 'en_IN'} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body data-locale={locale} data-page={page}>
     <a class="skip-link" href="#main">{c.skip}</a>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="topbar"><span lang="ta">{ui.ta.praise}</span><span class="topbar-links"><a href={`tel:${business.landline}`}>☏ {business.landlineDisplay}</a><a href={`mailto:${business.email}`}>✉ {business.email}</a><span class="topbar-iso">{business.certification}</span></span></div>
+    <div class="topbar">
+      <p lang="ta">{ui.ta.praise}</p>
+      <p class="topbar-links"><a href={`tel:${business.landline}`}>{business.landlineDisplay}</a><a href={`tel:${business.mobile}`}>{business.mobileDisplay}</a><a href={`mailto:${business.email}`}>{business.email}</a></p>
+    </div>
     <header class="site-header">
-      <a href={pathFor('home', locale)} class="brand"><Mark /><span><span class="wordmark">VALLUVAR<span class="brand-dot" aria-hidden="true">✦</span></span><span class="brand-sub">{locale === 'ta' ? 'மண்ணின் நன்மை' : 'GOODNESS, FROM THE GROUND UP'}</span></span></a>
+      <a href={pathFor('home', locale)} class="brand" aria-label={locale === 'ta' ? 'வள்ளுவர் பிராண்டு — முகப்பு' : 'Valluvar Brand — home'}>
+        <span class="brand-seal"><Mark /></span>
+        <span class="brand-text"><span class="brand-ta" lang="ta">வள்ளுவர்</span><span class="brand-en">VALLUVAR BRAND</span></span>
+      </a>
       <nav id="main-nav" aria-label={locale === 'ta' ? 'முதன்மை வழிசெலுத்தல்' : 'Main navigation'}>
-        {pages.filter(p => p !== 'home' && p !== 'contact').map(p => <a href={pathFor(p, locale)} aria-current={page === p ? 'page' : undefined}>{t(nav[p], locale)}</a>)}
-        <a class="mobile-contact" href={pathFor('contact', locale)}>{t(nav.contact, locale)}</a>
+        <a href={pathFor('home', locale)} class="nav-home" aria-current={page === 'home' ? 'page' : undefined}>{label('home')}</a>
+        {menu.map(p => <a href={pathFor(p, locale)} aria-current={page === p ? 'page' : undefined}>{label(p)}</a>)}
+        <div class="nav-extra"><a href={`tel:${business.landline}`}>☏ {business.landlineDisplay}</a><a href={`mailto:${business.email}`}>✉ {business.email}</a></div>
       </nav>
-      <div class="header-actions"><a class="language-switch" href={pathFor(page, alternate)} lang={alternate} hreflang={alternate} aria-label={locale === 'en' ? 'தமிழ் — Switch to Tamil' : 'EN — Switch to English'}>{locale === 'en' ? 'தமிழ்' : 'EN'}</a><a class="header-enquiry" href={pathFor('contact', locale)}>{c.enquiry}<span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={c.menu}><span></span><span></span></button></div>
+      <div class="header-actions">
+        <a class="lang-switch" href={pathFor(page, alternate)} lang={alternate} hreflang={alternate} aria-label={locale === 'en' ? 'தமிழில் பார்க்க — View in Tamil' : 'View in English'}><span class:list={{ on: locale === 'en' }}>EN</span><span class:list={{ on: locale === 'ta' }}>த</span></a>
+        <a class="btn btn-gold header-cta" href={pathFor('contact', locale)}>{k.order}</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={c.menu}><span></span><span></span><span></span></button>
+      </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
-      <div class="footer-top"><div><a class="footer-wordmark" href={pathFor('home', locale)}>VALLUVAR<span>✦</span></a><p>{c.footerNote}</p><p class="footer-iso"><span aria-hidden="true">✓</span>{c.isoBadge}</p><p class="footer-quality" lang="ta">{ui.ta.quality.join(' ')}</p></div><div class="footer-links">{pages.filter(p => p !== 'home').map(p => <a href={pathFor(p, locale)}>{t(nav[p], locale)}</a>)}</div><div class="footer-location"><p class="eyebrow">{c.findUs}</p><p>{locale === 'ta' ? 'ஆர். ஆர். சித்தம்பரசாமி, திருமுருகன் மாடர்ன் ரைஸ் மில்' : business.legalName}<br /><span class="multiline">{c.addressFull}</span><br /><a class="footer-phone" href={`tel:${business.landline}`}>☏ {business.landlineDisplay}</a><br /><a class="footer-phone" href={`tel:${business.mobile}`}>✆ {business.mobileDisplay}</a><br /><a class="footer-phone" href={`tel:${business.telephone}`}>◍ {business.phoneDisplay} · WhatsApp</a><br /><a class="footer-phone" href={`mailto:${business.email}`}>✉ {business.email}</a><br /><a class="footer-map" href={business.map.url} target="_blank" rel="noopener noreferrer">{c.openMap} ↗</a></p></div></div>
-      <p class="ownership-note">{c.ownershipNote}</p>
-      <div class="footer-bottom"><span>© {new Date().getFullYear()} Valluvar</span><span>{c.stockNote}</span><a href={pathFor(page, alternate)} lang={alternate}>{locale === 'en' ? 'தமிழில் பார்க்க' : 'View in English'} ↗</a></div>
+      <div class="footer-band"><p lang="ta">{ui.ta.quality.join(' ')}</p><a class="btn btn-gold" href={pathFor('contact', locale)}>{k.order}<span aria-hidden="true">→</span></a></div>
+      <div class="footer-grid">
+        <div class="footer-brand"><span class="brand-seal large"><Mark /></span><p class="footer-name"><span lang="ta">வள்ளுவர் பிராண்டு</span>Valluvar Brand Rice</p><p>{k.footer.note}</p><p class="iso-chip"><span aria-hidden="true">✓</span>{c.isoBadge}</p></div>
+        <div><h2>{k.footer.explore}</h2><ul>{(['home', ...menu] as PageKey[]).map(p => <li><a href={pathFor(p, locale)}>{label(p)}</a></li>)}</ul></div>
+        <div><h2>{k.footer.reach}</h2><ul class="footer-contact"><li><span>{c.landline}</span><a href={`tel:${business.landline}`}>{business.landlineDisplay}</a></li><li><span>{c.mobileLabel}</span><a href={`tel:${business.mobile}`}>{business.mobileDisplay}</a></li>{wa && <li><span>WhatsApp</span><a href={wa} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a></li>}<li><span>{c.emailLabel}</span><a href={`mailto:${business.email}`}>{business.email}</a></li></ul></div>
+        <div><h2>{k.footer.address}</h2><address>{locale === 'ta' ? 'திருமுருகன் மாடர்ன் ரைஸ் மில்' : business.millName}<br /><span class="multiline">{c.addressFull}</span></address><a class="link" href={business.map.url} target="_blank" rel="noopener noreferrer">{c.openMap} ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} {business.legalName}</span><span>{k.footer.rights}</span><a href={pathFor(page, alternate)} lang={alternate}>{locale === 'en' ? 'தமிழில் பார்க்க' : 'View in English'}</a></div>
       {business.reviewBuild && <div class="preview-note"><strong>{c.preview}</strong><span>{c.previewNote}</span></div>}
     </footer>
-    <WhatsAppLink locale={locale} floating />
+    <nav class="mobile-bar" aria-label={locale === 'ta' ? 'விரைவுத் தொடர்பு' : 'Quick contact'}>
+      <a href={`tel:${business.landline}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>{k.call}</a>
+      {wa && <a href={wa} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 15.5A10.5 10.5 0 0 1 10.7 25L5 27l1.8-5.9A10.5 10.5 0 1 1 26 15.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12 10-1.5 1.5c-.8 2.4 4.8 8 7.5 7.7l1.8-1.7-3-1.8-1.3 1c-1.2-.5-2.2-1.5-2.8-2.8l1-1.2L12 10Z" fill="currentColor"/></svg>WhatsApp</a>}
+      <a class="primary" href={pathFor('contact', locale)}>{k.order}</a>
+    </nav>
+    {wa && <a class="wa-float" href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${c.chatWithUs} · ${business.phoneDisplay}`}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 15.5A10.5 10.5 0 0 1 10.7 25L5 27l1.8-5.9A10.5 10.5 0 1 1 26 15.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12 10-1.5 1.5c-.8 2.4 4.8 8 7.5 7.7l1.8-1.7-3-1.8-1.3 1c-1.2-.5-2.2-1.5-2.8-2.8l1-1.2L12 10Z" fill="currentColor"/></svg></a>}
     <button class="back-to-top" type="button" data-back-to-top aria-label={c.backToTop} hidden>↑</button>
-    <nav class="mobile-bar" aria-label={locale === 'ta' ? 'விரைவுத் தொடர்பு' : 'Quick contact'}><a href={`tel:${business.landline}`}><span aria-hidden="true">☏</span>{c.callShort}</a>{wa && <a href={wa} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◍</span>{c.chatShort}</a>}<a class="mobile-bar-primary" href={pathFor('contact', locale)}><span aria-hidden="true">↗</span>{c.enquireShort}</a></nav>
     <div class="toast" role="status" aria-live="polite" data-toast></div>
     <script>import '../scripts/site';</script>
   </body>

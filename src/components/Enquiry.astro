@@ -17,13 +17,13 @@ const { locale } = Astro.props; const c = ui[locale];
       <div class="field field-wide"><label for="message">{c.message} <span>({c.optional})</span></label><textarea id="message" name="message" rows="3" maxlength="1000" aria-describedby="message-error"></textarea><span class="field-error" id="message-error"></span></div>
     </div>
     <p class="form-status" role="status" data-form-status></p>
-    <button type="submit" class="button">{c.prepare}<span aria-hidden="true">↗</span></button>
+    <button type="submit" class="btn btn-maroon">{c.prepare}<span aria-hidden="true">↗</span></button>
     <p class="privacy-note">{c.privacy}</p>
   </form>
   <section class="enquiry-result" data-enquiry-result hidden tabindex="-1" aria-labelledby="result-title">
     <h3 id="result-title">{c.prepared}</h3><p data-handoff-note>{c.noSend}</p>
     <label class="sr-only" for="enquiry-summary">{c.summary}</label><textarea id="enquiry-summary" readonly rows="11"></textarea>
-    <div class="result-actions"><button type="button" class="button button-outline" data-copy-enquiry>{c.copy}<span aria-hidden="true">↗</span></button><a class="button" href="#" data-whatsapp-link hidden target="_blank" rel="noopener noreferrer">{c.whatsapp}<span aria-hidden="true">↗</span></a><a class="button button-outline" href="#" data-email-link hidden>{c.sendEmail}<span aria-hidden="true">✉</span></a></div>
+    <div class="result-actions"><button type="button" class="btn btn-outline" data-copy-enquiry>{c.copy}<span aria-hidden="true">↗</span></button><a class="btn btn-maroon" href="#" data-whatsapp-link hidden target="_blank" rel="noopener noreferrer">{c.whatsapp}<span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#" data-email-link hidden>{c.sendEmail}<span aria-hidden="true">✉</span></a></div>
     <p data-copy-status role="status"></p>
   </section>
   <noscript><p>{locale === 'ta' ? 'விசாரணையைத் தயாரிக்க JavaScript ஐ இயக்கவும். மேலுள்ள புலங்களைப் பயன்படுத்தி உங்கள் தேவைகளை எழுதிக் கொள்ளலாம்.' : 'Enable JavaScript to prepare and copy your enquiry. You can still use the fields above to note your requirements.'}</p></noscript>

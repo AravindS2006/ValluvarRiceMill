@@ -236,8 +236,8 @@ export const products = [
     id: 'boiled', name: { en: 'Special Agmark Rajabogam', ta: 'ஸ்பெஷல் அக்மார்க் ராஜபோகம்' },
     subtitle: { en: 'Valluvar Brand · Boiled rice · Gold bag', ta: 'வள்ளுவர் பிராண்ட் · புழுங்கல் அரிசி · பொன்னிற மூட்டை' },
     packKg: 26, status: 'confirmed' as const, accent: 'gold', flagship: true,
-    image: '/media/products/rajabogam-26kg-mockup.webp', imageSmall: '/media/products/rajabogam-26kg-mockup-480.webp',
-    imageWidth: 596, imageHeight: 795, mockup: true, referenceImage: '/media/products/boiled-rice-26kg.webp',
+    image: '/media/products/rajabogam-26kg-poster.webp', imageSmall: '/media/products/rajabogam-26kg-poster-600.webp',
+    imageWidth: 896, imageHeight: 1200, mockup: true, referenceImage: '/media/products/boiled-rice-26kg.webp',
     tagline: { en: 'Higher in quality. Complete in taste.', ta: 'தரத்தில் உயர்வு! சுவையில் நிறைவு!' },
     highlights: [
       { en: 'Agmark special grade', ta: 'ஸ்பெஷல் அக்மார்க் தரம்' },
