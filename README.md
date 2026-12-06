@@ -123,3 +123,24 @@ npm run preview
 
 Open the printed URL including `/ValluvarRiceMill/`. Remove those two
 environment variables before returning to a root-hosted local preview.
+
+## Experience upgrade (December 2026)
+
+- **Business details from the printed bag**: mill landline 04258 221343, mobile
+  +91 94432 21343, valluvarbrand@gmail.com, Achiyur (Po) 638673, Tirupur Dist.,
+  ISO 9001:2008. WhatsApp sales stays on the client-supplied +91 73735 66676.
+- **Flagship spotlight** (`Spotlight.astro`): the 26 kg Special Agmark Rajabogam
+  mockup, bilingual taglines from the campaign poster, and a downloadable,
+  shareable poster dialog. Source: `public/media/products/rajabogam-26kg-*`.
+- **Trust band** (`Stats.astro`): years since 1992, ISO, pack sizes, PIN, and a
+  Tamil/English tagline marquee.
+- **Cooking guide** (`CookGuide.astro`): scales the bag's 1 : 2 microwave method,
+  with a 15 + 5 minute timer, plus storage guidance (best before 12 months).
+- **Wholesale bag planner** (`BagPlanner.astro`): kg/tonnes to 26 kg or 25 kg
+  bags; hands the result to the enquiry form through URL parameters.
+- **Contact**: direct-contact cards with copy buttons, email handoff for prepared
+  enquiries, FAQ schema, expanded footer.
+- **Site-wide**: info top bar, sticky shrinking header, scroll progress, reveal
+  animations, mobile Call/WhatsApp/Enquire bar, back-to-top, toast feedback,
+  share buttons, web manifest, LocalBusiness and Product structured data.
+  All motion respects `prefers-reduced-motion`.

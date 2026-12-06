@@ -5,7 +5,7 @@ const { locale } = Astro.props; const c = ui[locale];
 ---
 <div class="enquiry-panel">
   <h2 class="eyebrow">{c.formTag}</h2>
-  <form id="enquiry-form" data-locale={locale} data-whatsapp={business.whatsapp} novalidate>
+  <form id="enquiry-form" data-locale={locale} data-whatsapp={business.whatsapp} data-email={business.email} novalidate>
     <div class="form-grid">
       <div class="field"><label for="name">{c.name}</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder={locale === 'ta' ? 'உங்கள் முழுப் பெயர்' : 'Your full name'} aria-describedby="name-error" /><span class="field-error" id="name-error"></span></div>
       <div class="field"><label for="businessName">{c.businessName}</label><input id="businessName" name="businessName" autocomplete="organization" required minlength="2" maxlength="120" placeholder={locale === 'ta' ? 'நிறுவனம் / கடைப் பெயர்' : 'Company / store name'} aria-describedby="businessName-error" /><span class="field-error" id="businessName-error"></span></div>
@@ -23,7 +23,7 @@ const { locale } = Astro.props; const c = ui[locale];
   <section class="enquiry-result" data-enquiry-result hidden tabindex="-1" aria-labelledby="result-title">
     <h3 id="result-title">{c.prepared}</h3><p data-handoff-note>{c.noSend}</p>
     <label class="sr-only" for="enquiry-summary">{c.summary}</label><textarea id="enquiry-summary" readonly rows="11"></textarea>
-    <div class="result-actions"><button type="button" class="button button-outline" data-copy-enquiry>{c.copy}<span aria-hidden="true">↗</span></button><a class="button" href="#" data-whatsapp-link hidden target="_blank" rel="noopener noreferrer">{c.whatsapp}<span aria-hidden="true">↗</span></a></div>
+    <div class="result-actions"><button type="button" class="button button-outline" data-copy-enquiry>{c.copy}<span aria-hidden="true">↗</span></button><a class="button" href="#" data-whatsapp-link hidden target="_blank" rel="noopener noreferrer">{c.whatsapp}<span aria-hidden="true">↗</span></a><a class="button button-outline" href="#" data-email-link hidden>{c.sendEmail}<span aria-hidden="true">✉</span></a></div>
     <p data-copy-status role="status"></p>
   </section>
   <noscript><p>{locale === 'ta' ? 'விசாரணையைத் தயாரிக்க JavaScript ஐ இயக்கவும். மேலுள்ள புலங்களைப் பயன்படுத்தி உங்கள் தேவைகளை எழுதிக் கொள்ளலாம்.' : 'Enable JavaScript to prepare and copy your enquiry. You can still use the fields above to note your requirements.'}</p></noscript>

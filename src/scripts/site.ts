@@ -1,5 +1,5 @@
 import { ui, type Locale } from '../data/site';
-import { composeEnquiry, selectedProduct, validateEnquiry, whatsappLink, type Enquiry } from '../lib/enquiry';
+import { bagsFor, composeEnquiry, cookingFor, emailLink, selectedProduct, validateEnquiry, whatsappLink, type Enquiry } from '../lib/enquiry';
 
 const locale: Locale = document.body.dataset.locale === 'ta' ? 'ta' : 'en';
 const copy = ui[locale];
@@ -72,7 +72,12 @@ document.querySelectorAll<HTMLDetailsElement>('[data-location-map]').forEach(det
 const form = document.querySelector<HTMLFormElement>('#enquiry-form');
 if (form) {
   const productInput = form.elements.namedItem('product') as HTMLSelectElement;
-  productInput.value = selectedProduct(new URLSearchParams(location.search).get('product'));
+  const params = new URLSearchParams(location.search);
+  productInput.value = selectedProduct(params.get('product'));
+  const qty = Number(params.get('quantity'));
+  if (Number.isFinite(qty) && qty > 0 && qty <= 1000000) (form.elements.namedItem('quantity') as HTMLInputElement).value = String(qty);
+  const unit = params.get('unit');
+  if (unit === 'kg' || unit === 'tonnes' || unit === 'bags') (form.elements.namedItem('unit') as HTMLSelectElement).value = unit;
   const result = document.querySelector<HTMLElement>('[data-enquiry-result]')!;
   const summary = document.querySelector<HTMLTextAreaElement>('#enquiry-summary')!;
   const status = form.querySelector<HTMLElement>('[data-form-status]')!;
@@ -96,6 +101,9 @@ if (form) {
     const whatsapp = document.querySelector<HTMLAnchorElement>('[data-whatsapp-link]')!;
     whatsapp.hidden = !link;
     if (link) whatsapp.href = link;
+    const mail = emailLink(form.dataset.email || '', locale === 'ta' ? 'வள்ளுவர் — மொத்த விற்பனை விசாரணை' : 'Valluvar — Wholesale enquiry', summary.value);
+    const email = document.querySelector<HTMLAnchorElement>('[data-email-link]');
+    if (email) { email.hidden = !mail; if (mail) email.href = mail; }
     document.querySelector<HTMLElement>('[data-handoff-note]')!.textContent = link ? copy.handoffNote : copy.noSend;
     document.querySelector<HTMLElement>('[data-copy-status]')!.textContent = '';
     result.hidden = false;
@@ -163,3 +171,142 @@ if (document.querySelector('.hero') && !reducedMotion.matches && !mobileMedia.ma
     });
   });
 }
+
+
+// ——— Experience layer: progress, header state, reveals, counters, tools ———
+const toastEl = document.querySelector<HTMLElement>('[data-toast]');
+let toastTimer = 0;
+export function toast(message: string) {
+  if (!toastEl) return;
+  toastEl.textContent = message; toastEl.classList.add('is-visible');
+  window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
+}
+const progress = document.querySelector<HTMLElement>('.scroll-progress span');
+const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const y = scrollY;
+  if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  header?.classList.toggle('is-scrolled', y > 40);
+  document.body.classList.toggle('show-mobile-bar', y > 320);
+  if (backToTop) backToTop.hidden = y < 900;
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+backToTop?.addEventListener('click', () => { scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' }); document.querySelector<HTMLElement>('.brand')?.focus({ preventScroll: true }); });
+
+// Reveal on scroll. Classes are only added by script so content never hides without JS.
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const targets = document.querySelectorAll<HTMLElement>('.section-heading, .story-copy, .story-media, .timeline-stage, .product-card, .stat, .spot-copy, .spot-stage, .cook-intro, .cook-card, .store-card, .planner-section > div, .planner-card, .direct-card, .chapter, .gallery-item, .faq-list details, .editorial-grid > *, .company-profile > *, .cta > *, .contact-cards-head');
+  const revealer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-revealed'); revealer.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  targets.forEach((el, i) => {
+    if (el.getBoundingClientRect().top < innerHeight * .9) return;
+    el.classList.add('reveal'); el.style.setProperty('--reveal-delay', `${(i % 4) * 70}ms`); revealer.observe(el);
+  });
+}
+
+// Animated counters.
+const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+if (counters.length && !reducedMotion.matches) {
+  const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    counterObserver.unobserve(entry.target);
+    const el = entry.target as HTMLElement; const end = Number(el.dataset.count); const start = performance.now();
+    const step = (now: number) => { const p = Math.min(1, (now - start) / 1400); el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  counters.forEach(c => { c.textContent = '0'; counterObserver.observe(c); });
+}
+
+// Gentle 3D tilt on the flagship bag (fine pointers only).
+if (!reducedMotion.matches && matchMedia('(pointer: fine)').matches) {
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach(stage => {
+    stage.addEventListener('pointermove', event => {
+      const r = stage.getBoundingClientRect(); const x = (event.clientX - r.left) / r.width - .5; const y = (event.clientY - r.top) / r.height - .5;
+      stage.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`); stage.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+    });
+    stage.addEventListener('pointerleave', () => { stage.style.setProperty('--rx', '0deg'); stage.style.setProperty('--ry', '0deg'); });
+  });
+}
+
+// Copy chips.
+document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(button.dataset.copy!); toast(`${button.dataset.copied}: ${button.dataset.copy}`); }
+  catch { toast(button.dataset.copy!); }
+}));
+
+// Share: native sheet where available, otherwise copy the link.
+document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach(button => button.addEventListener('click', async () => {
+  const url = new URL(button.dataset.shareUrl || location.pathname, location.origin).href;
+  const title = button.dataset.shareTitle || document.title;
+  try {
+    if (navigator.share) { await navigator.share({ title, text: title, url }); return; }
+    await navigator.clipboard.writeText(url); toast(copy.linkCopied);
+  } catch (error) { if ((error as DOMException)?.name !== 'AbortError') toast(url); }
+}));
+
+// Cooking calculator and timer.
+document.querySelectorAll<HTMLElement>('[data-cook]').forEach(card => {
+  const out = card.querySelector<HTMLOutputElement>('[data-servings]')!;
+  const rice = card.querySelector<HTMLElement>('[data-rice]')!; const water = card.querySelector<HTMLElement>('[data-water]')!;
+  const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1)).replace('.5', '½').replace(/^0½/, '½');
+  let people = 4;
+  const render = () => { const r = cookingFor(people); people = r.people; out.textContent = String(r.people); rice.textContent = fmt(r.rice); water.textContent = fmt(r.water); };
+  card.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b => b.addEventListener('click', () => { people += Number(b.dataset.step); render(); }));
+  render();
+  const timer = card.querySelector<HTMLElement>('[data-timer]')!;
+  const toggle = timer.querySelector<HTMLButtonElement>('[data-timer-toggle]')!;
+  const time = timer.querySelector<HTMLElement>('[data-timer-time]')!; const phase = timer.querySelector<HTMLElement>('[data-timer-phase]')!;
+  const statusEl = timer.querySelector<HTMLElement>('[data-timer-status]')!;
+  const ring = timer.querySelector<SVGCircleElement>('.timer-progress')!;
+  const phases = [{ label: copy.cook, seconds: 15 * 60 }, { label: copy.stand, seconds: 5 * 60 }];
+  let index = 0, remaining = phases[0].seconds, interval = 0, last = 0;
+  const label = (text: string, icon: string) => { toggle.firstChild!.textContent = text; toggle.querySelector('span')!.textContent = icon; };
+  const paint = () => {
+    const m = Math.floor(remaining / 60), sec = Math.floor(remaining % 60);
+    time.textContent = `${m}:${String(sec).padStart(2, '0')}`; phase.textContent = phases[index].label;
+    ring.style.strokeDashoffset = String(100 - (remaining / phases[index].seconds) * 100);
+    timer.dataset.phase = String(index);
+  };
+  const stop = () => { window.clearInterval(interval); interval = 0; };
+  const tick = () => {
+    const now = performance.now(); remaining -= (now - last) / 1000; last = now;
+    if (remaining <= 0) {
+      if (index === 0) { index = 1; remaining = phases[1].seconds; statusEl.textContent = phases[1].label; navigator.vibrate?.(200); }
+      else { stop(); remaining = 0; paint(); timer.dataset.done = 'true'; label(toggle.dataset.done!, '✓'); statusEl.textContent = toggle.dataset.done!; toast(toggle.dataset.done!); navigator.vibrate?.([200, 100, 200]); return; }
+    }
+    paint();
+  };
+  toggle.addEventListener('click', () => {
+    if (timer.dataset.done === 'true') return;
+    if (interval) { stop(); label(toggle.dataset.start!, '▶'); return; }
+    last = performance.now(); interval = window.setInterval(tick, 250); label(toggle.dataset.pause!, 'Ⅱ');
+  });
+  timer.querySelector('[data-timer-reset]')?.addEventListener('click', () => { stop(); index = 0; remaining = phases[0].seconds; delete timer.dataset.done; label(toggle.dataset.start!, '▶'); paint(); });
+  paint();
+});
+
+// Wholesale bag planner.
+document.querySelectorAll<HTMLFormElement>('[data-planner]').forEach(planner => {
+  const bagsEl = planner.querySelector<HTMLElement>('[data-planner-bags]')!; const totalEl = planner.querySelector<HTMLElement>('[data-planner-total]')!;
+  const link = planner.querySelector<HTMLAnchorElement>('[data-planner-link]')!;
+  const nf = new Intl.NumberFormat(locale === 'ta' ? 'ta-IN' : 'en-IN');
+  const update = () => {
+    const amount = Number((planner.elements.namedItem('amount') as HTMLInputElement).value);
+    const unit = (planner.elements.namedItem('unit') as HTMLSelectElement).value as 'kg' | 'tonnes';
+    const chosen = planner.querySelector<HTMLInputElement>('input[name=product]:checked')!;
+    const { bags, totalKg } = bagsFor(amount, unit, Number(chosen.dataset.kg));
+    bagsEl.textContent = nf.format(bags); totalEl.textContent = `${nf.format(totalKg)} kg`;
+    const url = new URL(planner.dataset.contact!, location.origin);
+    url.searchParams.set('product', chosen.value);
+    if (bags > 0) { url.searchParams.set('quantity', String(bags)); url.searchParams.set('unit', 'bags'); }
+    link.href = url.pathname + url.search;
+  };
+  planner.addEventListener('input', update); planner.addEventListener('submit', event => event.preventDefault());
+  update();
+});
