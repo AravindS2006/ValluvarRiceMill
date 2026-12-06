@@ -1,0 +1,11 @@
+---
+import { faqs, t, type Locale } from '../data/site';
+import { copy } from '../data/copy';
+interface Props { locale: Locale; limit?: number }
+const { locale, limit } = Astro.props; const k = copy[locale];
+const list = limit ? faqs.slice(0, limit) : faqs;
+---
+<section class="faq section" aria-labelledby="faq-title">
+  <div class="faq-head" data-reveal><p class="eyebrow">{k.faq.tag}</p><h2 id="faq-title">{k.faq.title}</h2></div>
+  <div class="faq-list">{list.map(f => <details data-reveal><summary>{t(f.q, locale)}<span aria-hidden="true"></span></summary><p>{t(f.a, locale)}</p></details>)}</div>
+</section>

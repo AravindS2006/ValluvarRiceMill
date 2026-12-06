@@ -1,0 +1,47 @@
+---
+import { withBase as assetPath, assetSrcset } from '../lib/paths';
+import { pathFor, products, t, ui, type Locale } from '../data/site';
+import { copy } from '../data/copy';
+import { productWhatsapp } from '../lib/contact';
+interface Props { locale: Locale; idPrefix?: string }
+const { locale, idPrefix = 'p' } = Astro.props;
+const c = ui[locale]; const k = copy[locale];
+const typeOf = (id: string) => id === 'boiled' ? (locale === 'ta' ? 'புழுங்கல் அரிசி' : 'Boiled rice') : (locale === 'ta' ? 'ராஜபோகம் அரிசி' : 'Rajabogam rice');
+---
+<div class="range">
+  {products.map((p, i) => {
+    const alt = locale === 'ta' ? `வள்ளுவர் பிராண்டு ${t(p.name, locale)} ${p.packKg} கிலோ மூட்டை` : `Valluvar Brand ${t(p.name, locale)} ${p.packKg} kg bag`;
+    const wa = productWhatsapp(p.id, locale);
+    return <article class:list={['product', p.accent, { flip: i % 2 }]} id={`rice-${p.id}`} data-reveal>
+      <div class="product-media">
+        <button type="button" class="product-frame" data-open-dialog={`${idPrefix}-${p.id}-img`} aria-label={`${k.range.zoom}: ${t(p.name, locale)}`}>
+          <img src={assetPath(p.image)} srcset={assetSrcset(`${p.imageSmall} ${p.imageSmall.includes('600') ? 600 : 480}w, ${p.image} ${p.imageWidth}w`)} sizes="(max-width: 900px) 88vw, 44vw" alt={alt} width={p.imageWidth} height={p.imageHeight} loading="lazy" />
+        </button>
+        <span class="product-kg"><strong>{p.packKg}</strong>{locale === 'ta' ? 'கிலோ' : 'kg'}</span>
+        {p.flagship && <span class="product-flag">★ {locale === 'ta' ? 'முதன்மை' : 'Flagship'}</span>}
+      </div>
+      <div class="product-info">
+        <p class="eyebrow">{String(i + 1).padStart(2, '0')} · {t(p.subtitle, locale)}</p>
+        <h3><span lang="ta">{p.name.ta}</span>{locale === 'en' && <span class="product-en">{p.name.en}</span>}</h3>
+        <p class="product-tag">{t(p.tagline, locale)}</p>
+        <dl class="specs">
+          <div><dt>{k.range.specs.pack}</dt><dd>{p.packKg} {locale === 'ta' ? 'கிலோ' : 'kg'}</dd></div>
+          <div><dt>{k.range.specs.type}</dt><dd>{typeOf(p.id)}</dd></div>
+          <div><dt>{k.range.specs.grade}</dt><dd>{k.range.grade}</dd></div>
+          <div><dt>{k.range.specs.shelf}</dt><dd>{k.range.shelf}</dd></div>
+        </dl>
+        <ul class="checks">{p.highlights.map(h => <li>{t(h, locale)}</li>)}</ul>
+        <div class="product-actions">
+          <a class="btn btn-maroon" href={`${pathFor('contact', locale)}?product=${p.id}`}>{k.range.enquire}<span aria-hidden="true">→</span></a>
+          {wa && <a class="btn btn-outline" href={wa} target="_blank" rel="noopener noreferrer">{k.range.whatsapp}</a>}
+          <button type="button" class="icon-btn" data-share data-share-title={`Valluvar — ${t(p.name, locale)} ${p.packKg} kg`} data-share-url={`${pathFor('rice', locale)}#rice-${p.id}`} aria-label={c.share}>↗</button>
+        </div>
+        {p.referenceImage && <details class="reference"><summary>{c.referencePhoto}</summary><img src={assetPath(p.referenceImage)} alt={c.referencePhoto} width="482" height="642" loading="lazy" /></details>}
+      </div>
+      <dialog class="lightbox" id={`${idPrefix}-${p.id}-img`} aria-label={alt}>
+        <button class="dialog-close" type="button" data-close-dialog aria-label={c.close}>×</button>
+        <img src={assetPath(p.image)} alt={alt} width={p.imageWidth} height={p.imageHeight} loading="lazy" />
+      </dialog>
+    </article>;
+  })}
+</div>

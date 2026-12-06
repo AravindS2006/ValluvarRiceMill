@@ -1,0 +1,19 @@
+---
+import { type Locale } from '../data/site';
+import { copy } from '../data/copy';
+import Ornament from './Ornament.astro';
+interface Props { locale: Locale; variant?: 'home' | 'story' }
+const { locale, variant = 'home' } = Astro.props; const k = copy[locale];
+const couplet = variant === 'home' ? k.kural.couplet : k.story.kural;
+const cite = variant === 'home' ? k.kural.cite : k.story.kuralCite;
+const meaning = variant === 'home' ? k.kural.meaning : k.story.kuralMeaning;
+---
+<section class="kural section" aria-labelledby={`kural-${variant}`}>
+  <div class="kural-inner" data-reveal>
+    {variant === 'home' && <><p class="eyebrow gold">{k.kural.tag}</p><h2 id={`kural-${variant}`} class="multiline">{k.kural.title}</h2></>}
+    {variant === 'story' && <h2 id={`kural-${variant}`} class="sr-only">{cite}</h2>}
+    <Ornament light />
+    <blockquote><p lang="ta" class="multiline">{couplet}</p><footer><cite>{cite}</cite>{locale === 'en' && <span>“{meaning}”</span>}{locale === 'ta' && <span>{meaning}</span>}</footer></blockquote>
+    {variant === 'home' && <p class="kural-body">{k.kural.body}</p>}
+  </div>
+</section>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { business, products, ui } from '../data/site';
 import { bagsFor, cookingFor, emailLink } from './enquiry';
+import { productWhatsapp } from './contact';
 
 describe('upgrade tools and printed bag details', () => {
   it('rounds partial bags up and converts tonnes', () => {
@@ -28,5 +29,14 @@ describe('upgrade tools and printed bag details', () => {
     expect(business.certification).toBe('ISO 9001:2008');
     expect(products.filter(p => p.flagship).map(p => p.packKg)).toEqual([26]);
     expect(Object.keys(ui.en).sort()).toEqual(Object.keys(ui.ta).sort());
+  });
+  it('opens product-specific WhatsApp messages and uses the full uncropped poster for 26 kg', () => {
+    const url = new URL(productWhatsapp('boiled', 'en')!);
+    expect(url.pathname).toBe('/917373566676');
+    expect(url.searchParams.get('text')).toContain('Special Agmark Rajabogam (26 kg bag)');
+    expect(new URL(productWhatsapp('rajabogam', 'ta')!).searchParams.get('text')).toContain('25 கிலோ');
+    const flagship = products.find(p => p.flagship)!;
+    expect(flagship.image).toBe('/media/products/rajabogam-26kg-poster.webp');
+    expect([flagship.imageWidth, flagship.imageHeight]).toEqual([896, 1200]);
   });
 });

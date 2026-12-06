@@ -12,6 +12,6 @@ const { locale } = Astro.props; const c = ui[locale];
     <fieldset class="planner-bags"><legend>{c.calcBag}</legend>{products.map((p, i) => <label><input type="radio" name="product" value={p.id} data-kg={p.packKg} checked={i === 0} /><span><strong>{p.packKg} kg</strong>{t(p.name, locale)}</span></label>)}</fieldset>
     <div class="planner-result" aria-live="polite"><strong data-planner-bags>39</strong><span>{c.calcBags}</span><small><span>{c.calcTotal}:</span> <b data-planner-total>1,014 kg</b></small></div>
     <p class="caption">{c.calcTruck}</p>
-    <a class="button" href={pathFor('contact', locale)} data-planner-link>{c.calcCta}<span aria-hidden="true">↗</span></a>
+    <a class="btn btn-maroon" href={pathFor('contact', locale)} data-planner-link>{c.calcCta}<span aria-hidden="true">↗</span></a>
   </form>
 </section>

@@ -7,11 +7,13 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileMedia = window.matchMedia('(max-width: 650px)');
 const header = document.querySelector<HTMLElement>('.site-header');
 const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
-const closeMenu = () => { header?.classList.remove('nav-open'); menu?.setAttribute('aria-expanded', 'false'); };
+const closeMenu = () => { header?.classList.remove('nav-open'); document.body.classList.remove('menu-open'); menu?.setAttribute('aria-expanded', 'false'); };
 menu?.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; header?.classList.toggle('nav-open', open); menu.setAttribute('aria-expanded', String(open)); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && header?.classList.contains('nav-open')) { closeMenu(); menu?.focus(); } });
 document.addEventListener('click', event => { if (header && !header.contains(event.target as Node)) closeMenu(); });
-window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
+window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
+document.querySelectorAll('#main-nav a').forEach(link => link.addEventListener('click', closeMenu));
+menu?.addEventListener('click', () => document.body.classList.toggle('menu-open', header?.classList.contains('nav-open')));
 
 // Native dialogs provide Escape handling and focus containment. Explicitly restore focus.
 document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach(button => {
@@ -166,8 +168,8 @@ if (document.querySelector('.hero') && !reducedMotion.matches && !mobileMedia.ma
   void import('gsap').then(({ gsap }) => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.hero h1 span', { y: 24, duration: 1.2, stagger: .1, ease: 'power2.out', clearProps: 'all' });
-      gsap.from('.earth-seal', { rotation: -10, duration: 2, ease: 'power2.out', clearProps: 'transform' });
+      gsap.from('.hero-copy > *', { y: 26, opacity: 0, duration: 1, stagger: .09, ease: 'power3.out', clearProps: 'all' });
+      gsap.from('.hero-visual .poster', { y: 40, opacity: 0, rotate: 4, duration: 1.4, delay: .2, ease: 'power3.out', clearProps: 'all' });
     });
   });
 }
@@ -191,6 +193,7 @@ const onScroll = () => {
   if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
   header?.classList.toggle('is-scrolled', y > 40);
   document.body.classList.toggle('show-mobile-bar', y > 320);
+  document.body.classList.toggle('is-scrolled', y > 40);
   if (backToTop) backToTop.hidden = y < 900;
 };
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -199,7 +202,7 @@ backToTop?.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce
 
 // Reveal on scroll. Classes are only added by script so content never hides without JS.
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  const targets = document.querySelectorAll<HTMLElement>('.section-heading, .story-copy, .story-media, .timeline-stage, .product-card, .stat, .spot-copy, .spot-stage, .cook-intro, .cook-card, .store-card, .planner-section > div, .planner-card, .direct-card, .chapter, .gallery-item, .faq-list details, .editorial-grid > *, .company-profile > *, .cta > *, .contact-cards-head');
+  const targets = document.querySelectorAll<HTMLElement>('[data-reveal], .cook-intro, .cook-card, .store-card, .planner-section > div, .planner-card, .direct-card, .contact-cards-head, .chapter');
   const revealer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     entry.target.classList.add('is-revealed'); revealer.unobserve(entry.target);

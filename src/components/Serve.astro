@@ -1,0 +1,16 @@
+---
+import { pathFor, type Locale } from '../data/site';
+import { copy } from '../data/copy';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const k = copy[locale];
+const icons = [
+  '<path d="M4 10h24l-2-5H6l-2 5Zm1 0v15h22V10M12 25v-8h8v8" />',
+  '<path d="M6 18a10 10 0 0 1 20 0H6Zm-2 0h24M16 8V6M10 24h12" />',
+  '<path d="M3 9h15v12H3zM18 13h6l4 4v4H18M8 24a2 2 0 1 0 0-.01M23 24a2 2 0 1 0 0-.01" />',
+  '<path d="M5 15 16 6l11 9M8 13v13h16V13M13 26v-7h6v7" />',
+];
+---
+<section class="serve section" aria-labelledby="serve-title">
+  <div class="section-head" data-reveal><div><p class="eyebrow">{k.serve.tag}</p><h2 id="serve-title">{k.serve.title}</h2></div><a class="btn btn-maroon" href={pathFor('contact', locale)}>{k.serve.cta}<span aria-hidden="true">→</span></a></div>
+  <ul class="serve-grid">{k.serve.items.map((item, i) => <li data-reveal><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" set:html={icons[i]} /><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
+</section>

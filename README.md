@@ -124,23 +124,24 @@ npm run preview
 Open the printed URL including `/ValluvarRiceMill/`. Remove those two
 environment variables before returning to a root-hosted local preview.
 
-## Experience upgrade (December 2026)
+## 2026 redesign
 
-- **Business details from the printed bag**: mill landline 04258 221343, mobile
+The interface was rebuilt from scratch around the Valluvar Brand identity:
+royal maroon and temple gold from the Rajabogam bag and poster, Tamil-first
+typography, and the full, uncropped campaign poster as the hero.
+
+- `src/styles/theme.css` is the single design system (tokens, components,
+  responsive rules, reduced-motion and print handling).
+- `src/data/copy.ts` holds the bilingual copy for the redesign; shared UI
+  strings remain in `src/data/site.ts`.
+- Home: poster hero, Thirukkural 1031 brand story, the Rajabogam range with
+  specs and per-product WhatsApp enquiries, numbers, field-to-plate films,
+  customer segments, cooking calculator and timer, bag planner, visit details,
+  FAQ.
+- Our story: 1992 timeline, Thirukkural 1033, values, verified company
+  profile with sources. Our rice: range, downloadable poster, tools, FAQ.
+  Gallery: packs, field photographs and films in lightboxes. Contact: enquiry
+  composer (WhatsApp, email or copy), direct lines, map, FAQ.
+- Business details printed on the bag: landline 04258 221343, mobile
   +91 94432 21343, valluvarbrand@gmail.com, Achiyur (Po) 638673, Tirupur Dist.,
-  ISO 9001:2008. WhatsApp sales stays on the client-supplied +91 73735 66676.
-- **Flagship spotlight** (`Spotlight.astro`): the 26 kg Special Agmark Rajabogam
-  mockup, bilingual taglines from the campaign poster, and a downloadable,
-  shareable poster dialog. Source: `public/media/products/rajabogam-26kg-*`.
-- **Trust band** (`Stats.astro`): years since 1992, ISO, pack sizes, PIN, and a
-  Tamil/English tagline marquee.
-- **Cooking guide** (`CookGuide.astro`): scales the bag's 1 : 2 microwave method,
-  with a 15 + 5 minute timer, plus storage guidance (best before 12 months).
-- **Wholesale bag planner** (`BagPlanner.astro`): kg/tonnes to 26 kg or 25 kg
-  bags; hands the result to the enquiry form through URL parameters.
-- **Contact**: direct-contact cards with copy buttons, email handoff for prepared
-  enquiries, FAQ schema, expanded footer.
-- **Site-wide**: info top bar, sticky shrinking header, scroll progress, reveal
-  animations, mobile Call/WhatsApp/Enquire bar, back-to-top, toast feedback,
-  share buttons, web manifest, LocalBusiness and Product structured data.
-  All motion respects `prefers-reduced-motion`.
+  ISO 9001:2008. WhatsApp sales remains +91 73735 66676.
