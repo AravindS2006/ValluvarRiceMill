@@ -1,0 +1,40 @@
+---
+import { withBase as assetPath, assetSrcset } from '../lib/paths';
+import { business, pathFor, products, t, ui, type Locale } from '../data/site';
+import Mark from './Mark.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const c = ui[locale];
+const flagship = products.find(p => p.flagship)!;
+---
+<section class="spotlight section-pad" aria-labelledby="spotlight-title">
+  <div class="spot-glow" aria-hidden="true"></div>
+  <div class="spot-copy">
+    <p class="spot-praise" lang="ta">{ui.ta.praise}</p>
+    <p class="eyebrow">{c.spotTag}</p>
+    <p class="spot-kicker">{c.spotKicker}</p>
+    <h2 id="spotlight-title" class="multiline">{c.spotTitle}</h2>
+    <p class="spot-quality">{c.quality.map(line => <span>{line}</span>)}</p>
+    <p class="spot-body">{c.spotBody}</p>
+    <ul class="spot-badges" aria-label={locale === 'ta' ? 'தரக் குறிப்புகள்' : 'Quality marks'}>
+      <li><strong>1992</strong><span>{locale === 'ta' ? 'முதல்' : 'Since'}</span></li>
+      <li><strong>ISO</strong><span>9001:2008</span></li>
+      <li><strong>Agmark</strong><span>{locale === 'ta' ? 'ஸ்பெஷல்' : 'Special'}</span></li>
+      <li><strong>26 kg</strong><span>{locale === 'ta' ? 'மூட்டை' : 'Gold bag'}</span></li>
+    </ul>
+    <div class="spot-actions">
+      <a class="button" href={`${pathFor('contact', locale)}?product=${flagship.id}`}>{c.spotCta}<span aria-hidden="true">↗</span></a>
+      <button class="text-link" type="button" data-open-dialog="poster-dialog">{c.spotSecondary}<span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+  <div class="spot-stage" data-tilt>
+    <div class="spot-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ring-path" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs><text><textPath href="#ring-path">VALLUVAR BRAND ✦ RAJABOGAM ✦ DHARAPURAM ✦ SINCE 1992 ✦</textPath></text></svg></div>
+    <img class="spot-bag" src={assetPath(flagship.image)} srcset={assetSrcset(`${flagship.imageSmall} 480w, ${flagship.image} ${flagship.imageWidth}w`)} sizes="(max-width: 900px) 80vw, 38vw" alt={locale === 'ta' ? 'வள்ளுவர் பிராண்டு ஸ்பெஷல் அக்மார்க் ராஜபோகம் 26 கிலோ பொன்னிற மூட்டை' : 'Valluvar Brand Special Agmark Rajabogam gold 26 kg bag'} width={flagship.imageWidth} height={flagship.imageHeight} loading="lazy" />
+    <span class="spot-seal" aria-hidden="true"><Mark /><small>SINCE</small><strong>1992</strong></span>
+    <i class="grain g1" aria-hidden="true"></i><i class="grain g2" aria-hidden="true"></i><i class="grain g3" aria-hidden="true"></i><i class="grain g4" aria-hidden="true"></i>
+  </div>
+  <dialog class="image-dialog poster-dialog" id="poster-dialog">
+    <button class="dialog-close" type="button" data-close-dialog aria-label={c.close}>×</button>
+    <img src={assetPath('/media/products/rajabogam-26kg-poster.webp')} alt={locale === 'ta' ? 'வள்ளுவர் பிராண்டு ராஜபோகம் 26 கிலோ விளம்பரப் படம்' : 'Valluvar Brand Rajabogam 26 kg campaign poster'} width="896" height="1200" loading="lazy" />
+    <div class="poster-actions"><a class="button" href={assetPath('/media/products/rajabogam-26kg-poster.webp')} download="valluvar-rajabogam-26kg-poster.webp">{c.downloadPoster}<span aria-hidden="true">↓</span></a><button class="button button-outline" type="button" data-share data-share-title={`${business.brand} — ${t(flagship.name, locale)}`}>{c.share}<span aria-hidden="true">↗</span></button></div>
+  </dialog>
+</section>

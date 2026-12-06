@@ -1,0 +1,15 @@
+{
+  "name": "Valluvar Brand Rice — Thirumurugan Modern Rice Mill",
+  "short_name": "Valluvar",
+  "description": "Valluvar Brand Rajabogam rice from Dharapuram, Tamil Nadu. Since 1992.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6ef",
+  "theme_color": "#153e32",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "media/products/rajabogam-26kg-mockup-480.webp", "sizes": "480x640", "type": "image/webp" }
+  ]
+}

@@ -39,3 +39,20 @@ export function whatsappLink(number: string, message: string): string | null {
   if (!/^[1-9]\d{6,14}$/.test(number)) return null;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+export function emailLink(address: string, subject: string, body: string): string | null {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return null;
+  return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+/** Bags needed to cover a requirement; partial bags round up. */
+export function bagsFor(amount: number, unit: 'kg' | 'tonnes', bagKg: number) {
+  if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(bagKg) || bagKg <= 0) return { bags: 0, totalKg: 0 };
+  const kg = unit === 'tonnes' ? amount * 1000 : amount;
+  const bags = Math.ceil(Math.round(kg / bagKg * 1e6) / 1e6);
+  return { bags, totalKg: bags * bagKg };
+}
+/** Rice and water cups for a number of people, using the bag's 1 : 2 method (1 cup serves ~2). */
+export function cookingFor(people: number) {
+  const n = Math.min(40, Math.max(1, Math.round(people || 1)));
+  const rice = n / 2;
+  return { people: n, rice, water: rice * 2 };
+}
