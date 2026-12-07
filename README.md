@@ -76,11 +76,15 @@ enquiry handoffs, directions, and footer links use this centralized configuratio
 The interactive map loads only when opened, with a direct Maps link always
 available. Opening WhatsApp prepares a message; the buyer still chooses Send.
 
-The current catalogue is **Special Amark Rajabogam, 26 kg** (gold boiled-rice
-bag) and **Rajabogam Rice, 25 kg** (yellow bag). The second product uses a clearly
-labelled studio mockup and includes the original source photograph in its detail
-view. The earlier Broken Rice entry is retired. Existing `boiled` enquiry links
-are preserved; new second-product links use `rajabogam`.
+The current range is **Special Agmark Rajabogam** (gold bag, shown at 26 kg),
+**Rajabogam Rice** (yellow 5 kg carry bag, client-supplied photo
+`valluvar-5kg-yellow.webp` plus a background-removed cut-out), **Jeera Ponni**,
+**Akshaya Ponni** and **Kurunai (அரிசி குருணை, broken rice)**. Every variety
+is offered in **5, 10 and 26 kg** packs (`packSizes` in `src/data/site.ts`).
+Product cards have pack-size chips that update the WhatsApp and enquiry links;
+the enquiry form and bag planner carry the pack size (`?product=…&pack=…`).
+Varieties without packaging photos use an illustrated brass padi of their grain
+shape (`GrainArt.astro`). Existing `boiled` and `rajabogam` links are preserved.
 
 Keep prices, availability, opening hours, and additional facility claims subject
 to direct business confirmation. The retired browser API key still needs owner
@@ -134,6 +138,10 @@ typography, and the full, uncropped campaign poster as the hero.
   responsive rules, reduced-motion and print handling).
 - `src/data/copy.ts` holds the bilingual copy for the redesign; shared UI
   strings remain in `src/data/site.ts`.
+- Field to plate (`FieldToPlate.astro`, `src/scripts/field.ts`): a procedural
+  Three.js diorama — wind-swept instanced paddy, sky and water, palms, harvest
+  sheaves, a muram for milling and a banana-leaf meal — in six stages with
+  autoplay, stills as the no-WebGL fallback, and adaptive resolution.
 - Home: poster hero, Thirukkural 1031 brand story, the Rajabogam range with
   specs and per-product WhatsApp enquiries, numbers, field-to-plate films,
   customer segments, cooking calculator and timer, bag planner, visit details,

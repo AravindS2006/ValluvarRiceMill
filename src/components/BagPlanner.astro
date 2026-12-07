@@ -1,7 +1,8 @@
 ---
-import { pathFor, products, t, ui, type Locale } from '../data/site';
+import { packSizes, pathFor, products, t, ui, type Locale } from '../data/site';
 interface Props { locale: Locale }
 const { locale } = Astro.props; const c = ui[locale];
+const packNotes = { 5: { en: 'Family pack', ta: 'குடும்பப் பை' }, 10: { en: 'Kitchen pack', ta: 'சமையலறைப் பை' }, 26: { en: 'Trade bag', ta: 'வணிக மூட்டை' } } as const;
 ---
 <section class="planner-section section-pad" id="planner" aria-labelledby="planner-title">
   <div><p class="eyebrow">{c.calcTag}</p><h2 id="planner-title" class="multiline">{c.calcTitle}</h2><p>{c.calcBody}</p></div>
@@ -9,7 +10,8 @@ const { locale } = Astro.props; const c = ui[locale];
     <div class="planner-row">
       <label>{c.calcNeed}<span class="planner-input"><input type="number" name="amount" min="1" max="1000000" step="any" value="1000" inputmode="decimal" /><select name="unit" aria-label={c.unit}><option value="kg">{c.kg}</option><option value="tonnes">{c.tonnes}</option></select></span></label>
     </div>
-    <fieldset class="planner-bags"><legend>{c.calcBag}</legend>{products.map((p, i) => <label><input type="radio" name="product" value={p.id} data-kg={p.packKg} checked={i === 0} /><span><strong>{p.packKg} kg</strong>{t(p.name, locale)}</span></label>)}</fieldset>
+    <div class="planner-row"><label>{c.product}<select class="planner-select" name="product">{products.map(p => <option value={p.id}>{t(p.name, locale)}</option>)}</select></label></div>
+    <fieldset class="planner-bags"><legend>{c.calcBag}</legend>{packSizes.map(kg => <label><input type="radio" name="pack" value={kg} checked={kg === 26} /><span><strong>{kg} kg</strong>{packNotes[kg][locale]}</span></label>)}</fieldset>
     <div class="planner-result" aria-live="polite"><strong data-planner-bags>39</strong><span>{c.calcBags}</span><small><span>{c.calcTotal}:</span> <b data-planner-total>1,014 kg</b></small></div>
     <p class="caption">{c.calcTruck}</p>
     <a class="btn btn-maroon" href={pathFor('contact', locale)} data-planner-link>{c.calcCta}<span aria-hidden="true">↗</span></a>

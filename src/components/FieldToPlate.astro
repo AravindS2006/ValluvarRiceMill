@@ -1,0 +1,39 @@
+---
+import { withBase as assetPath } from '../lib/paths';
+import { pathFor, type Locale } from '../data/site';
+import { copy } from '../data/copy';
+interface Props { locale: Locale; id?: string; link?: boolean }
+const { locale, id = 'field-to-plate', link = false } = Astro.props;
+const k = copy[locale]; const f = k.field;
+const stills = ['/media/cinematic/planting-960.webp', '/media/cinematic/growing-960.webp', '/media/cinematic/ripening-960.webp', '/media/cinematic/harvest-960.webp', '/media/grain-960.webp', '/media/grain-960.webp'];
+---
+<section class="field3d" id={id} aria-labelledby={`${id}-title`} data-field data-stage="0">
+  <div class="field3d-viewport" data-field-viewport>
+    <div class="field3d-stills" aria-hidden="true">{stills.map((src, i) => <img src={assetPath(src)} alt="" width="960" height="540" loading="lazy" class:list={{ on: i === 0 }} data-still={i} />)}</div>
+    <canvas aria-hidden="true" tabindex="-1"></canvas>
+    <div class="field3d-shade" aria-hidden="true"></div>
+    <button type="button" class="btn btn-gold field3d-start" data-field-start>{f.start}<span aria-hidden="true">↗</span></button>
+    <p class="field3d-loading" aria-hidden="true">{f.loading}</p>
+  </div>
+  <div class="field3d-overlay">
+    <header class="field3d-head">
+      <p class="eyebrow gold">{f.tag}</p>
+      <h2 id={`${id}-title`} class="multiline">{f.title}</h2>
+      <p>{f.intro}</p>
+    </header>
+    <div class="field3d-card" aria-live="polite">
+      <span class="field3d-count"><strong data-field-index>01</strong> / 06</span>
+      {f.stages.map((s, i) => <div class="field3d-copy" data-field-copy={i} hidden={i !== 0}><p class="eyebrow">{s.label}</p><h3>{s.title}</h3><p>{s.body}</p></div>)}
+      <div class="field3d-progress" aria-hidden="true"><span data-field-progress></span></div>
+    </div>
+    <div class="field3d-rail">
+      <button type="button" class="field3d-arrow" data-field-step="-1" aria-label={f.prev}>←</button>
+      <div class="field3d-stages" role="group" aria-label={f.tag}>
+        {f.stages.map((s, i) => <button type="button" data-field-stage={i} aria-pressed={i === 0 ? "true" : "false"}><span>{String(i + 1).padStart(2, '0')}</span>{s.label}</button>)}
+      </div>
+      <button type="button" class="field3d-arrow" data-field-step="1" aria-label={f.next}>→</button>
+      <button type="button" class="field3d-play" data-field-play aria-pressed="true" data-play={f.play} data-pause={f.pause}><span aria-hidden="true">Ⅱ</span><span class="sr-only" data-field-play-label>{f.pause}</span></button>
+    </div>
+    <p class="field3d-note">{f.note}{link && <> · <a href={pathFor('journey', locale)}>{k.process.link} →</a></>}</p>
+  </div>
+</section>

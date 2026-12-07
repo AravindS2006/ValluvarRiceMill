@@ -15,7 +15,7 @@ import ProductRange from './ProductRange.astro';
 import Kural from './Kural.astro';
 import Marquee from './Marquee.astro';
 import Numbers from './Numbers.astro';
-import Process from './Process.astro';
+import FieldToPlate from './FieldToPlate.astro';
 import Serve from './Serve.astro';
 import Faq from './Faq.astro';
 import CookGuide from './CookGuide.astro';
@@ -47,6 +47,11 @@ const fieldImages = [
     <div class="hero-visual">
       <div class="hero-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="hero-ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs><text><textPath href="#hero-ring">VALLUVAR BRAND ✦ ராஜபோகம் ✦ DHARAPURAM ✦ SINCE 1992 ✦ </textPath></text></svg></div>
       <Poster locale={locale} id="poster-hero" eager sizes="(max-width: 900px) 80vw, 36vw" />
+      <a class="hero-bag" href={`${pathFor('rice', locale)}#rice-rajabogam`} aria-label={locale === 'ta' ? 'வள்ளுவர் ராஜபோகம் — மஞ்சள் 5 கிலோ பை' : 'Valluvar Rajabogam — yellow 5 kg bag'}>
+        <img src={assetPath('/media/products/valluvar-5kg-yellow-cutout-480.webp')} alt="" width="480" height="683" loading="eager" />
+        <span class="hero-bag-tag"><strong>5 · 10 · 26</strong>{locale === 'ta' ? 'கிலோ பொதிகள்' : 'kg packs'}</span>
+      </a>
+      <div class="hero-grains" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
     </div>
     <a class="hero-scroll" href="#why" aria-label={c.scroll}><span aria-hidden="true"></span></a>
   </section>
@@ -57,7 +62,7 @@ const fieldImages = [
     <ProductRange locale={locale} idPrefix="home" />
   </section>
   <Numbers locale={locale} />
-  <Process locale={locale} />
+  <FieldToPlate locale={locale} link />
   <Serve locale={locale} />
   <CookGuide locale={locale} />
   <BagPlanner locale={locale} />
@@ -124,10 +129,7 @@ const fieldImages = [
     <Video name="ripening" locale={locale} />
     <div class="page-hero-inner"><p class="eyebrow gold">{k.journey.tag}</p><h1 class="multiline">{c.journeyPageTitle}</h1><p>{c.journeyIntro}</p><a class="btn btn-gold" href="#chapters">{c.viewJourney}<span aria-hidden="true">↓</span></a></div>
   </section>
-  <section class="section split-scene" aria-labelledby="growth-title">
-    <div data-reveal><p class="eyebrow">{c.cultivation}</p><h2 id="growth-title" class="multiline">{c.cultivationTitle}</h2><p>{c.cultivationBody}</p></div>
-    <Scene locale={locale} mode="growth" />
-  </section>
+  <FieldToPlate locale={locale} id="season-3d" />
   <section class="section chapters" id="chapters" aria-label={c.chapters}>
     <aside class="chapter-nav"><p class="eyebrow">{c.chapters}</p><nav aria-label={c.chapters}>{stages.map((stage, i) => <a href={`#chapter-${i + 1}`} data-chapter-link={i + 1}><span>{String(i + 1).padStart(2, '0')}</span>{t(stage.label, locale)}</a>)}</nav><p class="fine">{c.journeyEvidence}</p></aside>
     <div class="chapter-list">{stages.map((stage, i) => <article class="chapter" id={`chapter-${i + 1}`} data-chapter={i + 1}>
@@ -151,9 +153,8 @@ const fieldImages = [
     <div class="masonry">
       <Poster locale={locale} id="poster-gallery" />
       {[
-        { src: products[1].image, w: products[1].imageWidth, h: products[1].imageHeight, title: `${t(products[1].name, locale)} · 25 kg` },
+        { src: products[1].image!, w: products[1].imageWidth!, h: products[1].imageHeight!, title: `${t(products[1].name, locale)} · 5 kg` },
         { src: '/media/products/boiled-rice-26kg.webp', w: 765, h: 1024, title: `${c.referencePhoto} · 26 kg` },
-        { src: '/media/products/rajabogam-25kg-reference.webp', w: 482, h: 642, title: `${c.referencePhoto} · 25 kg` },
       ].map((item, i) => <figure class="tile" data-reveal><button type="button" data-open-dialog={`pack-${i}`} aria-label={`${c.openImage}: ${item.title}`}><img src={assetPath(item.src)} alt={item.title} width={item.w} height={item.h} loading="lazy" /></button><figcaption>{item.title}</figcaption><dialog class="lightbox" id={`pack-${i}`}><button class="dialog-close" type="button" data-close-dialog aria-label={c.close}>×</button><img src={assetPath(item.src)} alt={item.title} width={item.w} height={item.h} loading="lazy" /><p>{item.title}</p></dialog></figure>)}
     </div>
   </section>

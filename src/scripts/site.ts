@@ -1,5 +1,5 @@
 import { ui, type Locale } from '../data/site';
-import { bagsFor, composeEnquiry, cookingFor, emailLink, selectedProduct, validateEnquiry, whatsappLink, type Enquiry } from '../lib/enquiry';
+import { bagsFor, composeEnquiry, cookingFor, emailLink, selectedPack, selectedProduct, validateEnquiry, whatsappLink, type Enquiry } from '../lib/enquiry';
 
 const locale: Locale = document.body.dataset.locale === 'ta' ? 'ta' : 'en';
 const copy = ui[locale];
@@ -7,13 +7,20 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileMedia = window.matchMedia('(max-width: 650px)');
 const header = document.querySelector<HTMLElement>('.site-header');
 const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
-const closeMenu = () => { header?.classList.remove('nav-open'); document.body.classList.remove('menu-open'); menu?.setAttribute('aria-expanded', 'false'); };
-menu?.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; header?.classList.toggle('nav-open', open); menu.setAttribute('aria-expanded', String(open)); });
+// Scroll is locked on <html>: locking <body> would turn it into a scroll
+// container and break the sticky header while the menu is open.
+const setMenu = (open: boolean) => {
+  header?.classList.toggle('nav-open', open);
+  document.documentElement.classList.toggle('menu-open', open);
+  menu?.setAttribute('aria-expanded', String(open));
+  menu?.setAttribute('aria-label', open ? copy.close : copy.menu);
+};
+const closeMenu = () => setMenu(false);
+menu?.addEventListener('click', event => { event.stopPropagation(); setMenu(menu.getAttribute('aria-expanded') !== 'true'); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && header?.classList.contains('nav-open')) { closeMenu(); menu?.focus(); } });
 document.addEventListener('click', event => { if (header && !header.contains(event.target as Node)) closeMenu(); });
 window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 document.querySelectorAll('#main-nav a').forEach(link => link.addEventListener('click', closeMenu));
-menu?.addEventListener('click', () => document.body.classList.toggle('menu-open', header?.classList.contains('nav-open')));
 
 // Native dialogs provide Escape handling and focus containment. Explicitly restore focus.
 document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach(button => {
@@ -76,6 +83,8 @@ if (form) {
   const productInput = form.elements.namedItem('product') as HTMLSelectElement;
   const params = new URLSearchParams(location.search);
   productInput.value = selectedProduct(params.get('product'));
+  const packInput = form.elements.namedItem('pack') as HTMLSelectElement | null;
+  if (packInput) packInput.value = selectedPack(params.get('pack'));
   const qty = Number(params.get('quantity'));
   if (Number.isFinite(qty) && qty > 0 && qty <= 1000000) (form.elements.namedItem('quantity') as HTMLInputElement).value = String(qty);
   const unit = params.get('unit');
@@ -163,6 +172,55 @@ if (scenes.length) {
   }), { rootMargin: '0px' });
   scenes.forEach(scene => observer.observe(scene));
 }
+
+// Field to plate: a six-stage 3D season with stills as the no-WebGL fallback.
+document.querySelectorAll<HTMLElement>('[data-field]').forEach(widget => {
+  const stages = widget.querySelectorAll<HTMLButtonElement>('[data-field-stage]');
+  const count = stages.length;
+  const play = widget.querySelector<HTMLButtonElement>('[data-field-play]')!;
+  const progress = widget.querySelector<HTMLElement>('[data-field-progress]');
+  const start = widget.querySelector<HTMLButtonElement>('[data-field-start]')!;
+  const dwell = 7000;
+  let current = 0; let autoplay = !reducedMotion.matches; let timer = 0; let inView = false;
+  widget.dataset.motion = String(!reducedMotion.matches);
+  const show = (next: number) => {
+    current = (next + count) % count;
+    widget.dataset.stage = String(current);
+    stages.forEach((b, i) => b.setAttribute('aria-pressed', String(i === current)));
+    widget.querySelectorAll<HTMLElement>('[data-field-copy]').forEach(el => { el.hidden = Number(el.dataset.fieldCopy) !== current; });
+    widget.querySelectorAll<HTMLElement>('[data-still]').forEach(el => el.classList.toggle('on', Number(el.dataset.still) === current));
+    const index = widget.querySelector('[data-field-index]'); if (index) index.textContent = String(current + 1).padStart(2, '0');
+    widget.dispatchEvent(new Event('field-stage'));
+    schedule();
+  };
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (progress) { progress.style.animation = 'none'; void progress.offsetWidth; progress.style.animation = autoplay && inView ? `fieldProgress ${dwell}ms linear forwards` : ''; }
+    if (autoplay && inView) timer = window.setTimeout(() => show(current + 1), dwell);
+  };
+  const setAutoplay = (on: boolean) => {
+    autoplay = on; play.setAttribute('aria-pressed', String(on));
+    play.querySelector('span[aria-hidden]')!.textContent = on ? 'Ⅱ' : '▶';
+    play.querySelector('[data-field-play-label]')!.textContent = on ? play.dataset.pause! : play.dataset.play!;
+    widget.classList.toggle('is-paused', !on); schedule();
+  };
+  setAutoplay(autoplay);
+  stages.forEach((button, i) => button.addEventListener('click', () => { setAutoplay(false); show(i); }));
+  widget.querySelectorAll<HTMLButtonElement>('[data-field-step]').forEach(button => button.addEventListener('click', () => { setAutoplay(false); show(current + Number(button.dataset.fieldStep)); }));
+  play.addEventListener('click', () => setAutoplay(!autoplay));
+  reducedMotion.addEventListener('change', () => { widget.dataset.motion = String(!reducedMotion.matches); widget.dispatchEvent(new Event('field-motion')); if (reducedMotion.matches) setAutoplay(false); });
+  let mounted = false;
+  const activate = () => {
+    if (mounted) return; mounted = true; widget.classList.add('is-loading'); start.hidden = true;
+    void import('./field').then(module => { if (!module.mountField(widget)) widget.classList.add('no-webgl'); }).catch(() => widget.classList.add('no-webgl')).finally(() => widget.classList.remove('is-loading'));
+  };
+  start.addEventListener('click', activate);
+  if (connection?.saveData) widget.classList.add('needs-start'); else start.hidden = true;
+  new IntersectionObserver(entries => entries.forEach(entry => {
+    inView = entry.isIntersecting; schedule();
+    if (inView && !connection?.saveData) activate();
+  }), { rootMargin: '240px 0px' }).observe(widget);
+});
 
 if (document.querySelector('.hero') && !reducedMotion.matches && !mobileMedia.matches) {
   void import('gsap').then(({ gsap }) => {
@@ -294,6 +352,17 @@ document.querySelectorAll<HTMLElement>('[data-cook]').forEach(card => {
   paint();
 });
 
+// Pack-size chips update each product's enquiry and WhatsApp links.
+document.querySelectorAll<HTMLElement>('[data-product]').forEach(card => {
+  const chips = card.querySelectorAll<HTMLButtonElement>('[data-pack]');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
+    const wa = card.querySelector<HTMLAnchorElement>('[data-pack-wa]'); if (wa && chip.dataset.wa) wa.href = chip.dataset.wa;
+    const enquire = card.querySelector<HTMLAnchorElement>('[data-pack-enquire]'); if (enquire && chip.dataset.enquire) enquire.href = chip.dataset.enquire;
+    const badge = card.querySelector<HTMLElement>('[data-pack-kg]'); if (badge) badge.textContent = `${chip.dataset.pack} ${locale === 'ta' ? 'கிலோ' : 'kg'}`;
+  }));
+});
+
 // Wholesale bag planner.
 document.querySelectorAll<HTMLFormElement>('[data-planner]').forEach(planner => {
   const bagsEl = planner.querySelector<HTMLElement>('[data-planner-bags]')!; const totalEl = planner.querySelector<HTMLElement>('[data-planner-total]')!;
@@ -302,11 +371,13 @@ document.querySelectorAll<HTMLFormElement>('[data-planner]').forEach(planner => 
   const update = () => {
     const amount = Number((planner.elements.namedItem('amount') as HTMLInputElement).value);
     const unit = (planner.elements.namedItem('unit') as HTMLSelectElement).value as 'kg' | 'tonnes';
-    const chosen = planner.querySelector<HTMLInputElement>('input[name=product]:checked')!;
-    const { bags, totalKg } = bagsFor(amount, unit, Number(chosen.dataset.kg));
+    const chosen = planner.querySelector<HTMLInputElement>('input[name=pack]:checked')!;
+    const variety = (planner.elements.namedItem('product') as HTMLSelectElement).value;
+    const { bags, totalKg } = bagsFor(amount, unit, Number(chosen.value));
     bagsEl.textContent = nf.format(bags); totalEl.textContent = `${nf.format(totalKg)} kg`;
     const url = new URL(planner.dataset.contact!, location.origin);
-    url.searchParams.set('product', chosen.value);
+    url.searchParams.set('product', variety);
+    url.searchParams.set('pack', chosen.value);
     if (bags > 0) { url.searchParams.set('quantity', String(bags)); url.searchParams.set('unit', 'bags'); }
     link.href = url.pathname + url.search;
   };

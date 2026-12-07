@@ -56,7 +56,7 @@ export const ui = {
     chapterLink: 'Explore the whole journey', collectionTag: 'THE VALLUVAR COLLECTION', collectionTitle: 'Find your everyday grain.',
     collectionBody: 'A starting point for your next wholesale conversation. Tell us what your business needs.',
     collectionLink: 'Explore our rice', details: 'Discover this rice',
-    draftNote: "Special Agmark Rajabogam in 26 kg bags and Rajabogam Rice in 25 kg bags. Ask us about availability, quantities, and wholesale pricing.",
+    draftNote: "Special Agmark Rajabogam, Rajabogam, Jeera Ponni, Akshaya Ponni and Kurunai in 5, 10 and 26 kg packs. Ask us about availability, quantities, and wholesale pricing.",
     pack: 'PACK SIZE', request: 'Enquire about this rice', close: 'Close',
     ctaTag: 'LET’S START A CONVERSATION', ctaTitle: 'Good rice.\nBetter connections.',
     ctaBody: 'For retailers, restaurants, and wholesale buyers. Share your requirements and let’s take the next step.',
@@ -93,7 +93,7 @@ export const ui = {
     processBody: 'Rice milling removes the husk and, for white rice, the bran. Cleaning, drying, milling, and grading each play a part in preparing rice. This is an introduction to the general process; specific equipment and practices at the mill await confirmation.',
     placeTag: 'FIND OUR ROOTS', placeTitle: 'Dharapuram,\nTamil Nadu.', placeBody: "Our manufacturing operations are based on Palani Road, Achiyur Post, Dharapuram, Tamil Nadu. Follow our map pin for directions and contact our team before visiting.",
     source: 'Source: Acuité business profile, 4 November 2022',
-    riceTitle: 'Rice for the\neveryday & beyond.', riceIntro: "Meet Valluvar Brand Special Agmark Rajabogam in the gold 26 kg bag and Rajabogam Rice in the yellow 25 kg bag.",
+    riceTitle: 'Rice for the\neveryday & beyond.', riceIntro: "Valluvar Brand Rajabogam, Jeera Ponni, Akshaya Ponni and Kurunai — in 5, 10 and 26 kg packs from our Dharapuram mill.",
     riceGuideTitle: 'The right rice starts\nwith a conversation.',
     riceGuideBody: 'Tell us your preferred variety, pack size, quantity, and destination. Current availability, specifications, and pricing will be confirmed directly.',
     galleryTitle: 'A closer look\nat the journey.', galleryIntro: 'Light on a paddy field. The rhythm of planting. Grain ready for harvest. An illustrated field notebook.',
@@ -124,7 +124,7 @@ export const ui = {
     praise: 'The pride of rice · Dharapuram R.R. Chidambarasamy', spotTag: 'THE FLAGSHIP · SINCE 1992', spotKicker: 'For delicious rice, every day',
     spotTitle: 'Valluvar Brand\nRajabogam.', spotBody: 'Our gold 26 kg bag of Special Agmark Rajabogam carries the Valluvar name that families and traders across Tamil Nadu have trusted since 1992.',
     quality: ['Higher in quality.', 'Complete in taste.'], spotBadge: 'Available in 26 kg bags', spotCta: 'Enquire for this bag', spotSecondary: 'See the full poster',
-    statYears: 'years of rice milling', statIso: 'certified company', statPacks: 'kg & 25 kg trade bags', statPin: 'Achiyur, Dharapuram',
+    statYears: 'years of rice milling', statIso: 'certified company', statPacks: '5, 10 & 26 kg packs', statPin: 'Achiyur, Dharapuram',
     cookTag: 'FROM BAG TO PLATE', cookTitle: 'Perfect rice,\nmeasured for you.', cookBody: 'Scale the cooking method printed on every Valluvar bag. Choose how many people you are cooking for.',
     servings: 'People to serve', rice: 'Rice', water: 'Water', cups: 'cups', cook: 'Cook', stand: 'Rest', minutes: 'min',
     cookSteps: ['Rinse the rice gently in clean water.', 'Place rice and water in a microwave-safe container.', 'Cook on medium-high for 15 minutes.', 'Let stand for 5 minutes, then fluff with a fork.'],
@@ -149,7 +149,7 @@ export const ui = {
     chapterLink: 'முழுப் பயணத்தையும் காணுங்கள்', collectionTag: 'வள்ளுவர் அரிசி வகைகள்', collectionTitle: 'உங்கள் அன்றாட அரிசியைத் தேர்ந்தெடுங்கள்.',
     collectionBody: 'உங்கள் அடுத்த மொத்த விற்பனை உரையாடலுக்கான தொடக்கம். உங்கள் வணிகத் தேவைகளைத் தெரிவியுங்கள்.',
     collectionLink: 'அரிசி வகைகளைப் பாருங்கள்', details: 'இந்த அரிசியை அறியுங்கள்',
-    draftNote: "ஸ்பெஷல் அக்மார்க் ராஜபோகம் 26 கிலோ மூட்டையிலும், ராஜபோகம் அரிசி 25 கிலோ மூட்டையிலும். இருப்பு, தேவையான அளவு மற்றும் மொத்த விலைக்கு விசாரிக்கவும்.",
+    draftNote: "ஸ்பெஷல் அக்மார்க் ராஜபோகம், ராஜபோகம், ஜீரா பொன்னி, அக்ஷயா பொன்னி, அரிசி குருணை — 5, 10, 26 கிலோ பொதிகளில். இருப்பு, தேவையான அளவு மற்றும் மொத்த விலைக்கு விசாரிக்கவும்.",
     pack: 'பொதி அளவு', request: 'இந்த அரிசி பற்றி விசாரிக்க', close: 'மூடு',
     ctaTag: 'ஓர் உரையாடலைத் தொடங்குவோம்', ctaTitle: 'நல்ல அரிசி.\nநல்ல உறவுகள்.',
     ctaBody: 'சில்லறை விற்பனையாளர்கள், உணவகங்கள் மற்றும் மொத்த விற்பனையாளர்களுக்கு. உங்கள் தேவைகளைப் பகிருங்கள்.',
@@ -186,7 +186,7 @@ export const ui = {
     processBody: 'அரிசி அரைக்கும் முறையில் நெல்லின் உமியும், வெள்ளை அரிசிக்கு தவிடும் நீக்கப்படுகின்றன. சுத்தம் செய்தல், உலர்த்தல், அரைத்தல் மற்றும் தரம் பிரித்தல் ஆகியவை அரிசியைத் தயாரிக்கும் நிலைகள். இது பொதுவான செய்முறை விளக்கம்; ஆலையின் குறிப்பிட்ட இயந்திரங்களும் நடைமுறைகளும் உறுதிப்படுத்தப்பட வேண்டும்.',
     placeTag: 'எங்கள் இருப்பிடம்', placeTitle: 'தாராபுரம்,\nதமிழ்நாடு.', placeBody: "எங்கள் உற்பத்திப் பணிகள் பழனி சாலை, ஆச்சியூர் அஞ்சல், தாராபுரம், தமிழ்நாட்டில் நடைபெறுகின்றன. வரைபடத்தில் வழியைக் காணுங்கள்; வருகைக்கு முன் எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.",
     source: 'ஆதாரம்: Acuité வணிகக் குறிப்பு, 4 நவம்பர் 2022',
-    riceTitle: 'அன்றாடத்திற்கும்\nஅதற்கு அப்பாலும்.', riceIntro: "வள்ளுவர் பிராண்ட் ஸ்பெஷல் அக்மார்க் ராஜபோகம் — பொன்னிற 26 கிலோ மூட்டையில்; ராஜபோகம் அரிசி — மஞ்சள் நிற 25 கிலோ மூட்டையில்.",
+    riceTitle: 'அன்றாடத்திற்கும்\nஅதற்கு அப்பாலும்.', riceIntro: "வள்ளுவர் பிராண்ட் ராஜபோகம், ஜீரா பொன்னி, அக்ஷயா பொன்னி, அரிசி குருணை — எங்கள் தாராபுரம் ஆலையிலிருந்து 5, 10, 26 கிலோ பொதிகளில்.",
     riceGuideTitle: 'சரியான அரிசிக்கு\nஓர் உரையாடல்.',
     riceGuideBody: 'விரும்பும் அரிசி வகை, பொதி அளவு, தேவையான அளவு மற்றும் சேருமிடத்தைத் தெரிவியுங்கள். கிடைக்கும் நிலை, விவரங்கள் மற்றும் விலை நேரடியாக உறுதிப்படுத்தப்படும்.',
     galleryTitle: 'பயணத்தை\nஅருகில் பாருங்கள்.', galleryIntro: 'வயலின் மேல் விழும் ஒளி. நாற்று நடவின் ஓசை. அறுவடைக்குத் தயாரான நெல். காட்சிகள் நிறைந்த வயல் குறிப்புகள்.',
@@ -217,7 +217,7 @@ export const ui = {
     praise: 'அரிசிகளின் புகழ் · தாராபுரம் R.R. சிதம்பரசாமி', spotTag: 'முதன்மைத் தயாரிப்பு · 1992 முதல்', spotKicker: 'சுவையான சாதத்திற்கு',
     spotTitle: 'வள்ளுவர் பிராண்டு\nராஜபோகம்.', spotBody: '1992 முதல் தமிழகக் குடும்பங்களும் வணிகர்களும் நம்பும் வள்ளுவர் பெயர் — ஸ்பெஷல் அக்மார்க் ராஜபோகம், பொன்னிற 26 கிலோ மூட்டையில்.',
     quality: ['தரத்தில் உயர்வு!', 'சுவையில் நிறைவு!'], spotBadge: '26 கிலோ பையில் கிடைக்கும்', spotCta: 'இந்த மூட்டைக்கு விசாரிக்க', spotSecondary: 'முழு விளம்பரப் படம்',
-    statYears: 'ஆண்டுகள் அரிசி அரைப்பு', statIso: 'சான்றிதழ் பெற்ற நிறுவனம்', statPacks: 'கிலோ & 25 கிலோ மூட்டைகள்', statPin: 'ஆச்சியூர், தாராபுரம்',
+    statYears: 'ஆண்டுகள் அரிசி அரைப்பு', statIso: 'சான்றிதழ் பெற்ற நிறுவனம்', statPacks: '5, 10 & 26 கிலோ பொதிகள்', statPin: 'ஆச்சியூர், தாராபுரம்',
     cookTag: 'மூட்டையிலிருந்து தட்டுக்கு', cookTitle: 'சரியான சாதம்,\nஉங்கள் அளவில்.', cookBody: 'ஒவ்வொரு வள்ளுவர் மூட்டையிலும் அச்சிடப்பட்ட சமையல் முறையை உங்கள் தேவைக்கு மாற்றுங்கள். எத்தனை பேருக்குச் சமைக்கிறீர்கள்?',
     servings: 'பரிமாற வேண்டிய நபர்கள்', rice: 'அரிசி', water: 'தண்ணீர்', cups: 'கப்', cook: 'சமையல்', stand: 'ஓய்வு', minutes: 'நிமி',
     cookSteps: ['அரிசியைச் சுத்தமான நீரில் மெதுவாகக் கழுவவும்.', 'அரிசியையும் தண்ணீரையும் மைக்ரோவேவ் பாத்திரத்தில் வைக்கவும்.', 'மீடியம்-ஹை அளவில் 15 நிமிடம் சமைக்கவும்.', '5 நிமிடம் அப்படியே வைத்து, முள்கரண்டியால் உதிர்க்கவும்.'],
@@ -231,35 +231,87 @@ export const ui = {
     callShort: 'அழைக்க', enquireShort: 'விசாரிக்க', chatShort: 'WhatsApp', isoBadge: 'ISO 9001:2008 சான்றிதழ் பெற்ற நிறுவனம்', addressFull: 'பழனி சாலை, ஆச்சியூர் (அ) – 638673\nதாராபுரம், திருப்பூர் மாவட்டம்\nதமிழ்நாடு, இந்தியா',
   },
 };
-export const products = [
+/** Pack sizes the mill supplies. Per-variety stock is confirmed by the team. */
+export const packSizes = [5, 10, 26] as const;
+export type GrainShape = 'long' | 'slender' | 'short' | 'broken';
+export interface Product {
+  id: string; name: Localized; subtitle: Localized; type: Localized; bestFor: Localized;
+  packKg: number; packs: number[]; status: 'confirmed'; accent: 'gold' | 'yellow' | 'green' | 'cream' | 'earth'; flagship: boolean;
+  grain: GrainShape; image?: string; imageSmall?: string; imageWidth?: number; imageHeight?: number; referenceImage?: string;
+  tagline: Localized; highlights: Localized[]; description: Localized;
+}
+const allPacks = [...packSizes];
+const iso = { en: 'Packed by an ISO 9001:2008 certified company', ta: 'ISO 9001:2008 சான்றிதழ் பெற்ற நிறுவனம்' };
+export const products: Product[] = [
   {
     id: 'boiled', name: { en: 'Special Agmark Rajabogam', ta: 'ஸ்பெஷல் அக்மார்க் ராஜபோகம்' },
     subtitle: { en: 'Valluvar Brand · Boiled rice · Gold bag', ta: 'வள்ளுவர் பிராண்ட் · புழுங்கல் அரிசி · பொன்னிற மூட்டை' },
-    packKg: 26, status: 'confirmed' as const, accent: 'gold', flagship: true,
+    type: { en: 'Boiled rice', ta: 'புழுங்கல் அரிசி' }, bestFor: { en: 'Daily meals, feasts and catering', ta: 'அன்றாட உணவு, விருந்து, கேட்டரிங்' },
+    packKg: 26, packs: allPacks, status: 'confirmed', accent: 'gold', flagship: true, grain: 'long',
     image: '/media/products/rajabogam-26kg-poster.webp', imageSmall: '/media/products/rajabogam-26kg-poster-600.webp',
-    imageWidth: 896, imageHeight: 1200, mockup: true, referenceImage: '/media/products/boiled-rice-26kg.webp',
+    imageWidth: 896, imageHeight: 1200, referenceImage: '/media/products/boiled-rice-26kg.webp',
     tagline: { en: 'Higher in quality. Complete in taste.', ta: 'தரத்தில் உயர்வு! சுவையில் நிறைவு!' },
     highlights: [
       { en: 'Agmark special grade', ta: 'ஸ்பெஷல் அக்மார்க் தரம்' },
       { en: 'Gold 26 kg family & trade bag', ta: 'பொன்னிற 26 கிலோ மூட்டை' },
-      { en: 'Packed by an ISO 9001:2008 certified mill', ta: 'ISO 9001:2008 சான்றிதழ் பெற்ற ஆலை' },
+      iso,
       { en: 'Best before 12 months from packing', ta: 'பொதியிட்ட நாளிலிருந்து 12 மாதங்களுக்குள் பயன்படுத்தவும்' },
     ],
     description: { en: 'Valluvar Brand Special Agmark Rajabogam — the flagship gold 26 kg bag, made for delicious, fluffy everyday rice. Contact our team for current availability, order quantities, and wholesale pricing.', ta: 'வள்ளுவர் பிராண்ட் ஸ்பெஷல் அக்மார்க் ராஜபோகம் — சுவையான சாதத்திற்கு, பொன்னிற 26 கிலோ மூட்டையில். தற்போதைய இருப்பு, தேவையான அளவு மற்றும் மொத்த விலைக்கு எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.' },
   },
   {
     id: 'rajabogam', name: { en: 'Rajabogam Rice', ta: 'ராஜபோகம் அரிசி' },
-    subtitle: { en: 'Valluvar Brand · Yellow 25 kg bag', ta: 'வள்ளுவர் பிராண்ட் · மஞ்சள் நிற 25 கிலோ மூட்டை' },
-    packKg: 25, status: 'confirmed' as const, accent: 'yellow', flagship: false,
-    image: '/media/products/rajabogam-25kg-mockup.webp', imageSmall: '/media/products/rajabogam-25kg-mockup-480.webp',
-    imageWidth: 765, imageHeight: 1020, mockup: true, referenceImage: '/media/products/rajabogam-25kg-reference.webp',
-    tagline: { en: 'The everyday Rajabogam, in yellow.', ta: 'அன்றாட உணவுக்கு ராஜபோகம்.' },
+    subtitle: { en: 'Valluvar Brand · Yellow 5 kg bag', ta: 'வள்ளுவர் பிராண்ட் · மஞ்சள் நிற 5 கிலோ பை' },
+    type: { en: 'Rajabogam rice', ta: 'ராஜபோகம் அரிசி' }, bestFor: { en: 'The family kitchen', ta: 'குடும்பச் சமையலறை' },
+    packKg: 5, packs: allPacks, status: 'confirmed', accent: 'yellow', flagship: false, grain: 'long',
+    image: '/media/products/valluvar-5kg-yellow-cutout.webp', imageSmall: '/media/products/valluvar-5kg-yellow-cutout-480.webp',
+    imageWidth: 640, imageHeight: 910, referenceImage: '/media/products/valluvar-5kg-yellow.webp',
+    tagline: { en: 'Traditional & tasty — a complete meal.', ta: 'பாரம்பரிய & சுவையான ஒரு முழுமையான உணவு.' },
     highlights: [
-      { en: 'Agmark graded rice', ta: 'அக்மார்க் தர அரிசி' },
-      { en: 'Yellow 25 kg bag', ta: 'மஞ்சள் நிற 25 கிலோ மூட்டை' },
-      { en: 'Packed by an ISO 9001:2008 certified mill', ta: 'ISO 9001:2008 சான்றிதழ் பெற்ற ஆலை' },
+      { en: 'Yellow 5 kg bag with carry handle', ta: 'கைப்பிடியுடன் மஞ்சள் நிற 5 கிலோ பை' },
+      { en: 'FSSAI-marked packaging', ta: 'FSSAI முத்திரையுடன் பொதி' },
+      iso,
     ],
-    description: { en: 'Valluvar Brand Rajabogam Rice in the yellow 25 kg bag. Contact our team for current availability, order quantities, and wholesale pricing.', ta: 'வள்ளுவர் பிராண்ட் ராஜபோகம் அரிசி — மஞ்சள் நிற 25 கிலோ மூட்டையில். தற்போதைய இருப்பு, தேவையான அளவு மற்றும் மொத்த விலைக்கு எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.' },
+    description: { en: 'Valluvar Brand Rajabogam Rice in the yellow 5 kg carry bag — traditional, tasty and made for the family kitchen. Contact our team for current availability, order quantities, and wholesale pricing.', ta: 'வள்ளுவர் பிராண்ட் ராஜபோகம் அரிசி — கைப்பிடியுடன் மஞ்சள் நிற 5 கிலோ பையில். தற்போதைய இருப்பு, தேவையான அளவு மற்றும் மொத்த விலைக்கு எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.' },
+  },
+  {
+    id: 'jeera-ponni', name: { en: 'Jeera Ponni', ta: 'ஜீரா பொன்னி' },
+    subtitle: { en: 'Valluvar Brand · Fine-grain Ponni', ta: 'வள்ளுவர் பிராண்ட் · சன்ன ரக பொன்னி' },
+    type: { en: 'Ponni rice', ta: 'பொன்னி அரிசி' }, bestFor: { en: 'Everyday meals & variety rice', ta: 'அன்றாட சாதம் & கலவை சாதம்' },
+    packKg: 26, packs: allPacks, status: 'confirmed', accent: 'green', flagship: false, grain: 'short',
+    tagline: { en: 'Small, fine grains that cook soft and separate.', ta: 'சிறிய, சன்னமான மணிகள் — மென்மையாக, உதிரியாக வேகும்.' },
+    highlights: [
+      { en: 'Fine, short Ponni grain', ta: 'சன்னமான குட்டை பொன்னி மணி' },
+      { en: '5, 10 & 26 kg packs', ta: '5, 10 & 26 கிலோ பொதிகள்' },
+      iso,
+    ],
+    description: { en: 'Valluvar Brand Jeera Ponni — fine, short Ponni grains for soft everyday rice and variety rice. Available in 5, 10 and 26 kg packs; contact our team for current stock and wholesale pricing.', ta: 'வள்ளுவர் பிராண்ட் ஜீரா பொன்னி — மென்மையான அன்றாட சாதத்திற்கும் கலவை சாதத்திற்கும் சன்னமான பொன்னி மணிகள். 5, 10, 26 கிலோ பொதிகளில்; இருப்பு மற்றும் மொத்த விலைக்கு எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.' },
+  },
+  {
+    id: 'akshaya-ponni', name: { en: 'Akshaya Ponni', ta: 'அக்ஷயா பொன்னி' },
+    subtitle: { en: 'Valluvar Brand · Everyday Ponni', ta: 'வள்ளுவர் பிராண்ட் · அன்றாட பொன்னி' },
+    type: { en: 'Ponni rice', ta: 'பொன்னி அரிசி' }, bestFor: { en: 'Lunch, meals & hotels', ta: 'மதிய உணவு, மீல்ஸ் & உணவகங்கள்' },
+    packKg: 26, packs: allPacks, status: 'confirmed', accent: 'cream', flagship: false, grain: 'slender',
+    tagline: { en: 'The dependable Ponni for every plate.', ta: 'ஒவ்வொரு தட்டிற்கும் நம்பகமான பொன்னி.' },
+    highlights: [
+      { en: 'Slender Ponni grain', ta: 'நீளமான சன்ன பொன்னி மணி' },
+      { en: '5, 10 & 26 kg packs', ta: '5, 10 & 26 கிலோ பொதிகள்' },
+      iso,
+    ],
+    description: { en: 'Valluvar Brand Akshaya Ponni — slender Ponni rice for daily lunch, meals and hotel kitchens. Available in 5, 10 and 26 kg packs; contact our team for current stock and wholesale pricing.', ta: 'வள்ளுவர் பிராண்ட் அக்ஷயா பொன்னி — அன்றாட மதிய உணவு, மீல்ஸ், உணவகச் சமையலுக்கு. 5, 10, 26 கிலோ பொதிகளில்; இருப்பு மற்றும் மொத்த விலைக்கு எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.' },
+  },
+  {
+    id: 'kurunai', name: { en: 'Kurunai (Broken Rice)', ta: 'அரிசி குருணை' },
+    subtitle: { en: 'Valluvar Brand · Broken rice', ta: 'வள்ளுவர் பிராண்ட் · குருணை அரிசி' },
+    type: { en: 'Broken rice', ta: 'குருணை அரிசி' }, bestFor: { en: 'Kanji, upma, pongal & idli', ta: 'கஞ்சி, உப்புமா, பொங்கல் & இட்லி' },
+    packKg: 26, packs: allPacks, status: 'confirmed', accent: 'earth', flagship: false, grain: 'broken',
+    tagline: { en: 'Comfort food, from kanji to pongal.', ta: 'கஞ்சி முதல் பொங்கல் வரை — ஆறுதல் உணவு.' },
+    highlights: [
+      { en: 'Clean, graded broken grains', ta: 'சுத்தம் செய்து தரம் பிரித்த குருணை' },
+      { en: '5, 10 & 26 kg packs', ta: '5, 10 & 26 கிலோ பொதிகள்' },
+      iso,
+    ],
+    description: { en: 'Valluvar Brand Kurunai — graded broken rice for kanji, upma, pongal and idli batter. Available in 5, 10 and 26 kg packs; contact our team for current stock and wholesale pricing.', ta: 'வள்ளுவர் பிராண்ட் அரிசி குருணை — கஞ்சி, உப்புமா, பொங்கல், இட்லி மாவுக்கு. 5, 10, 26 கிலோ பொதிகளில்; இருப்பு மற்றும் மொத்த விலைக்கு எங்கள் குழுவைத் தொடர்புகொள்ளுங்கள்.' },
   },
 ];
 export const stages: { title: Localized; body: Localized; media: 'planting' | 'paddy' | 'harvest' | 'grain'; label: Localized }[] = [
@@ -275,7 +327,7 @@ export const stages: { title: Localized; body: Localized; media: 'planting' | 'p
 ];
 export const faqs = [
   { q: { en: 'How can I make a wholesale enquiry?', ta: 'மொத்த விற்பனைக்கு எப்படி விசாரிப்பது?' }, a: { en: 'Prepare your requirements with the enquiry composer, then continue in WhatsApp to review and send your message. You can also call or chat with our team directly at +91 73735 66676.', ta: 'விசாரணைப் படிவத்தில் உங்கள் தேவைகளைத் தயாரித்து, WhatsApp இல் சரிபார்த்து அனுப்பலாம். +91 73735 66676 என்ற எண்ணில் எங்கள் குழுவை நேரடியாக அழைக்கலாம் அல்லது பேசலாம்.' } },
-  { q: { en: 'Which rice types and pack sizes are offered?', ta: 'எந்த அரிசி வகைகள் மற்றும் பொதி அளவுகள் உள்ளன?' }, a: { en: 'Our range includes Valluvar Brand Special Amark Rajabogam in 26 kg bags and Rajabogam Rice in 25 kg bags. Contact our team to confirm availability, specifications, and wholesale prices before ordering.', ta: 'வள்ளுவர் பிராண்ட் ஸ்பெஷல் அக்மார்க் ராஜபோகம் 26 கிலோ மூட்டையிலும், ராஜபோகம் அரிசி 25 கிலோ மூட்டையிலும் கிடைக்கின்றன. ஆர்டர் செய்வதற்கு முன் இருப்பு, விவரங்கள் மற்றும் மொத்த விலையை எங்கள் குழுவிடம் உறுதிப்படுத்துங்கள்.' } },
+  { q: { en: 'Which rice types and pack sizes are offered?', ta: 'எந்த அரிசி வகைகள் மற்றும் பொதி அளவுகள் உள்ளன?' }, a: { en: 'Valluvar Brand Special Agmark Rajabogam (gold bag), Rajabogam Rice (yellow bag), Jeera Ponni, Akshaya Ponni and Kurunai (broken rice). Packs come in 5 kg, 10 kg and 26 kg. Contact our team to confirm availability, specifications, and wholesale prices before ordering.', ta: 'வள்ளுவர் பிராண்ட் ஸ்பெஷல் அக்மார்க் ராஜபோகம் (பொன்னிற மூட்டை), ராஜபோகம் அரிசி (மஞ்சள் பை), ஜீரா பொன்னி, அக்ஷயா பொன்னி, அரிசி குருணை. 5 கிலோ, 10 கிலோ, 26 கிலோ பொதிகளில் கிடைக்கும். ஆர்டர் செய்வதற்கு முன் இருப்பு, விவரங்கள் மற்றும் மொத்த விலையை எங்கள் குழுவிடம் உறுதிப்படுத்துங்கள்.' } },
   { q: { en: 'Is the field footage from your own farm?', ta: 'வயல் காட்சிகள் உங்கள் சொந்த வயலிலிருந்து எடுக்கப்பட்டவையா?' }, a: { en: 'The real field films supplied for this website and licensed stock imagery illustrate the rice lifecycle. They are not presented as recordings of our own fields or mill.', ta: 'இத்தளத்திற்காக வழங்கப்பட்ட உண்மையான வயல் காட்சிகளும் உரிமம் பெற்ற படங்களும் நெல்லின் வாழ்க்கைச் சுழற்சியை விளக்குகின்றன. இவை எங்கள் சொந்த வயல்களையோ ஆலையையோ பதிவு செய்த காட்சிகளாகக் காட்டப்படவில்லை.' } },
   { q: { en: 'How long does a bag stay fresh, and how should I store it?', ta: 'அரிசியை எவ்வளவு காலம் வைத்திருக்கலாம்? எப்படிச் சேமிப்பது?' }, a: { en: 'The bag recommends using the rice within twelve months from the date of packing, printed on the bag with the batch number. Keep bags dry, off the floor and away from direct sunlight and moisture.', ta: 'மூட்டையில் அச்சிடப்பட்ட பொதியிட்ட தேதியிலிருந்து பன்னிரண்டு மாதங்களுக்குள் பயன்படுத்தவும். மூட்டைகளை ஈரமில்லாத இடத்தில், தரையிலிருந்து உயர்த்தி, நேரடி வெயிலும் ஈரப்பதமும் படாமல் வைக்கவும்.' } },
   { q: { en: 'How do I cook Valluvar rice?', ta: 'வள்ளுவர் அரிசியை எப்படிச் சமைப்பது?' }, a: { en: 'The bag’s microwave method: place 1 cup rice and 2 cups water in a microwave-safe container, cook on medium-high for 15 minutes, let it stand for 5 minutes, then fluff with a fork. Use the cooking calculator on the rice page to scale it.', ta: 'மூட்டையில் உள்ள மைக்ரோவேவ் முறை: 1 கப் அரிசியும் 2 கப் தண்ணீரும் மைக்ரோவேவ் பாத்திரத்தில் வைத்து, மீடியம்-ஹை அளவில் 15 நிமிடம் சமைக்கவும். 5 நிமிடம் அப்படியே வைத்த பின் முள்கரண்டியால் உதிர்க்கவும். அரிசிப் பக்கத்தில் உள்ள சமையல் கணிப்பானைப் பயன்படுத்தலாம்.' } },
