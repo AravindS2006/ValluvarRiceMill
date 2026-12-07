@@ -20,12 +20,13 @@ describe('confirmed contact and replacement product flow', () => {
     expect(embed.searchParams.get('q')).toBe('10.726222,77.545359');
     expect(embed.searchParams.get('hl')).toBe('ta');
   });
-  it('carries the replacement 25 kg product into the actual WhatsApp handoff', () => {
+  it('carries the yellow 5 kg product and a chosen pack size into the WhatsApp handoff', () => {
     const data: Enquiry = { name: 'Test buyer', businessName: 'Test store', phone: '+91 90000 00000', product: 'rajabogam', quantity: '20', unit: 'bags', destination: 'Dharapuram', message: 'Please confirm availability & delivery.' };
     expect(validateEnquiry(data, 'en')).toEqual({});
     for (const locale of ['en', 'ta'] as const) {
       const message = composeEnquiry(data, locale);
-      expect(message).toContain(locale === 'en' ? 'Rajabogam Rice · 25 kg' : 'ராஜபோகம் அரிசி · 25 கிலோ');
+      expect(message).toContain(locale === 'en' ? 'Rajabogam Rice · 5 kg' : 'ராஜபோகம் அரிசி · 5 கிலோ');
+      expect(composeEnquiry({ ...data, product: 'jeera-ponni', pack: '10' }, locale)).toContain(locale === 'en' ? 'Jeera Ponni · 10 kg' : 'ஜீரா பொன்னி · 10 கிலோ');
       const url = new URL(whatsappLink(business.whatsapp, message)!);
       expect(url.pathname).toBe('/917373566676');
       expect(url.searchParams.get('text')).toBe(message);

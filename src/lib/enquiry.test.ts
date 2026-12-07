@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { composeEnquiry, selectedProduct, validateEnquiry, whatsappLink, type Enquiry } from './enquiry';
+import { composeEnquiry, selectedPack, selectedProduct, validateEnquiry, whatsappLink, type Enquiry } from './enquiry';
 
 const valid: Enquiry = { name: 'A. Kumar', businessName: 'Kumar Stores', phone: '+91 98765 43210', product: 'boiled', quantity: '25', unit: 'bags', destination: 'Coimbatore', message: 'Please confirm availability & delivery.' };
 describe('wholesale enquiry', () => {
@@ -35,10 +35,17 @@ describe('wholesale enquiry', () => {
     const message = composeEnquiry(valid, 'ta'); const link = whatsappLink('919876543210', message)!;
     expect(new URL(link).searchParams.get('text')).toBe(message); expect(new URL(link).pathname).toBe('/919876543210');
   });
+  it('validates pack sizes and keeps them in the message', () => {
+    expect(validateEnquiry({ ...valid, pack: '10' }, 'en')).toEqual({});
+    expect(validateEnquiry({ ...valid, pack: '25' }, 'en')).toHaveProperty('pack');
+    expect(selectedPack('5')).toBe('5'); expect(selectedPack('25')).toBe(''); expect(selectedPack(null)).toBe('');
+    expect(composeEnquiry({ ...valid, product: 'choose', pack: '5' }, 'en')).toContain('Help me choose · 5 kg');
+  });
   it('only preselects known product identifiers from query strings', () => {
     expect(selectedProduct('boiled')).toBe('boiled'); expect(selectedProduct('rajabogam')).toBe('rajabogam');
     expect(selectedProduct('broken')).toBe('choose');
     expect(selectedProduct('rnr')).toBe('choose');
+    expect(selectedProduct('akshaya-ponni')).toBe('akshaya-ponni');
     expect(selectedProduct(null)).toBe('choose'); expect(selectedProduct('<script>')).toBe('choose');
   });
 });

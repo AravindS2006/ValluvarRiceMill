@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export function mountScene(widget: HTMLElement) {
   const canvas = widget.querySelector<HTMLCanvasElement>('canvas')!;
@@ -10,7 +11,9 @@ export function mountScene(widget: HTMLElement) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer); const room = new RoomEnvironment(); const envTarget = pmrem.fromScene(room, .04); scene.environment = envTarget.texture; scene.environmentIntensity = .55;
   const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
   camera.position.set(0, mode === 'growth' ? 1.45 : .4, 7.5);
   camera.lookAt(0, mode === 'growth' ? .3 : 0, 0);
@@ -22,7 +25,12 @@ export function mountScene(widget: HTMLElement) {
   const animated: THREE.Object3D[] = [];
   const materials: THREE.Material[] = [];
   const geometries: THREE.BufferGeometry[] = [];
-  function material(color: number, roughness = .72) { const value = new THREE.MeshStandardMaterial({ color, roughness, metalness: .02, side: THREE.DoubleSide }); materials.push(value); return value; }
+  // Fine surface relief shared by the husk, bran and kernel.
+  const bumpCanvas = document.createElement('canvas'); bumpCanvas.width = 256; bumpCanvas.height = 256;
+  const bctx = bumpCanvas.getContext('2d')!; bctx.fillStyle = '#808080'; bctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2400; i++) { const v = 90 + Math.random() * 80; bctx.fillStyle = `rgba(${v},${v},${v},.35)`; bctx.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 3, 6 + Math.random() * 30); }
+  const bump = new THREE.CanvasTexture(bumpCanvas); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(3, 1);
+  function material(color: number, roughness = .72, clearcoat = 0) { const value = new THREE.MeshPhysicalMaterial({ color, roughness, metalness: 0, side: THREE.DoubleSide, bumpMap: bump, bumpScale: roughness > .6 ? 1.2 : .25, clearcoat, clearcoatRoughness: .35, sheen: .3, sheenColor: new THREE.Color(0xfff4dc) }); materials.push(value); return value; }
   function mesh(geometry: THREE.BufferGeometry, mat: THREE.Material) { geometries.push(geometry); return new THREE.Mesh(geometry, mat); }
   const green = material(0x628346); const greenLight = material(0x8a9d4d); const stemMat = material(0x61723a); const gold = material(0xc3a24f); const rootMat = material(0xbca57d);
   function tube(points: THREE.Vector3[], radius: number, mat: THREE.Material, segments = 18) { return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), segments, radius, 5, false), mat); }
@@ -76,7 +84,7 @@ export function mountScene(widget: HTMLElement) {
     model.rotation.y = -.3;
   } else {
     model.rotation.z = -.6;
-    const core = mesh(riceShape(.36, 2.15), material(0xf1e8ca, .32)); model.add(core);
+    const core = mesh(riceShape(.36, 2.15), material(0xf6efdc, .3, .6)); model.add(core);
     // A thin bran layer is removed in the white-rice stage.
     bran = mesh(riceShape(.385, 2.2), material(0xb78b50)); model.add(bran);
     const hullMaterial = material(0xc9a34b, .8);
@@ -130,6 +138,6 @@ export function mountScene(widget: HTMLElement) {
   const visibilityChange = () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else { dirty = true; requestRender(); } };
   document.addEventListener('visibilitychange', visibilityChange);
   canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); widget.classList.remove('is-ready'); visible = false; cancelAnimationFrame(frame); frame = 0; });
-  window.addEventListener('pagehide', () => { observer.disconnect(); resize.disconnect(); cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibilityChange); geometries.forEach(geometry => geometry.dispose()); materials.forEach(mat => mat.dispose()); shadowTexture.dispose(); renderer.dispose(); }, { once: true });
+  window.addEventListener('pagehide', () => { observer.disconnect(); resize.disconnect(); cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibilityChange); geometries.forEach(geometry => geometry.dispose()); materials.forEach(mat => mat.dispose()); shadowTexture.dispose(); bump.dispose(); envTarget.dispose(); pmrem.dispose(); renderer.dispose(); }, { once: true });
   updateStage(stage); size(); widget.classList.add('is-ready');
 }

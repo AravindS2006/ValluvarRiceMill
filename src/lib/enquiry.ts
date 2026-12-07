@@ -1,12 +1,18 @@
-import { products, type Locale } from '../data/site';
+import { packSizes, products, type Locale } from '../data/site';
 
 export interface Enquiry {
   name: string; businessName: string; phone: string; product: string;
   quantity: string; unit: 'kg' | 'tonnes' | 'bags'; destination: string; message: string;
+  /** Pack size in kg (5, 10, 26); empty when the buyer is unsure. */
+  pack?: string;
 }
 export type EnquiryErrors = Partial<Record<keyof Enquiry, string>>;
 export function selectedProduct(value: string | null) {
   return products.some(product => product.id === value) ? value! : 'choose';
+}
+/** A supported pack size from a query string or form value, else ''. */
+export function selectedPack(value: string | null | undefined) {
+  return packSizes.some(size => String(size) === value) ? value! : '';
 }
 export function validateEnquiry(data: Enquiry, locale: Locale): EnquiryErrors {
   const errors: EnquiryErrors = {};
@@ -23,12 +29,15 @@ export function validateEnquiry(data: Enquiry, locale: Locale): EnquiryErrors {
   }
   if (!['kg', 'tonnes', 'bags'].includes(data.unit)) errors.unit = required;
   if (data.product !== 'choose' && !products.some(p => p.id === data.product)) errors.product = required;
+  if (data.pack && !selectedPack(data.pack)) errors.pack = required;
   if (data.message.length > 1000) errors.message = locale === 'ta' ? '1,000 எழுத்துகளுக்குள் எழுதவும்.' : 'Use 1,000 characters or fewer.';
   return errors;
 }
 export function composeEnquiry(data: Enquiry, locale: Locale) {
   const selected = products.find(p => p.id === data.product);
-  const product = selected ? `${selected.name[locale]} · ${selected.packKg} ${locale === 'ta' ? 'கிலோ' : 'kg'}` : (locale === 'ta' ? 'தேர்வு செய்ய உதவுங்கள்' : 'Help me choose');
+  const kg = locale === 'ta' ? 'கிலோ' : 'kg';
+  const pack = selectedPack(data.pack);
+  const product = selected ? `${selected.name[locale]} · ${pack || selected.packKg} ${kg}` : `${locale === 'ta' ? 'தேர்வு செய்ய உதவுங்கள்' : 'Help me choose'}${pack ? ` · ${pack} ${kg}` : ''}`;
   const values = [data.name, data.businessName, data.phone, product, `${data.quantity} ${locale === 'ta' ? ({ kg: 'கிலோ', tonnes: 'டன்', bags: 'மூட்டைகள்' }[data.unit]) : data.unit}`, data.destination];
   const labels = locale === 'ta' ? ['பெயர்', 'வணிகம்', 'தொலைபேசி', 'அரிசி', 'அளவு', 'சேருமிடம்'] : ['Name', 'Business', 'Phone', 'Rice', 'Quantity', 'Delivery location'];
   const lines = values.map((value, index) => `${labels[index]}: ${value.trim()}`);
